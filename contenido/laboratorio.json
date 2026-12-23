@@ -9,7 +9,7 @@
   "pruebas":["El dinero va en céntimos enteros y rechaza decimales.","Los contratos validan los datos al entrar, no al fallar.","Carta, modificadores, inventario, márgenes y permisos de empleados."],
   "limite":"Prueba las reglas, no la pantalla.",
   "contexto":"Vitest y Zod, en la misma copia limpia."},
- {"titulo":"Esta web","fecha":"2026-12-23","resultado":"100 de 100","que":"en accesibilidad, buenas prácticas y SEO, con Lighthouse en móvil y en cuatro páginas. En rendimiento, de 87 a 100: la portada es la que más varía, por las animaciones.",
+ {"titulo":"Esta web","fecha":"2026-12-23","resultado":"100 de 100","que":"en accesibilidad, buenas prácticas y SEO, con Lighthouse en móvil y en cuatro páginas. En rendimiento, de 87 a 100: la misma portada, sin cambiar nada, dio las dos cifras en pasadas distintas.",
   "reto":"Animada y en pixel art, pero ligera y usable con teclado o lector de pantalla.",
   "pruebas":["Cada cambio comprueba enlaces, anclas, orden de encabezados y que no se cuele ningún dato privado.","También comprueba que el HTML publicado sale del contenido.","Sin desbordes a 320, 390 y 1280 píxeles de ancho."],
   "limite":"Lighthouse no sustituye a una persona usando un lector de pantalla.",
