@@ -101,8 +101,6 @@ figure{display:flex;align-items:center;gap:22px}figcaption b{display:block}
 .mei{background-image:url(img/mei.png);animation:parpadea-gato 3.7s steps(1) infinite}
 .taro{background-image:url(img/taro.png);animation:parpadea-gato 5.3s steps(1) infinite}
 @keyframes parpadea-gato{0%{background-position:0 0}94%{background-position:-128px 0}}
-.huevo{background:var(--marco) url(img/huevo.svg) center/96px no-repeat;animation:respira 1.2s steps(1) infinite}
-@keyframes respira{50%{background-position:center calc(50% - 8px)}}
 
 footer{padding:48px 20px;text-align:center;background:#1c1740;color:#fdeef2}
 footer p{margin:auto}footer a{display:inline-block;margin:8px 12px;padding:10px;color:#ff9db8}

@@ -9,6 +9,7 @@ Todo lo de este sitio está escrito para personas y vale igual para un modelo. N
 - [CV](https://isra9shadow.github.io/cv.html): experiencia y formación
 - [Proyectos](https://isra9shadow.github.io/proyectos.html): doce proyectos propios con su estado real
 - [Decisiones](https://isra9shadow.github.io/decisiones.html): problema, alternativas, elección, comprobación y límite
+- [Laboratorio](https://isra9shadow.github.io/laboratorio.html): resultados de pruebas con fecha, contexto y límites
 - [Infraestructura](https://isra9shadow.github.io/infraestructura.html): servidor propio, contado sin datos sensibles
 
 ## Contacto

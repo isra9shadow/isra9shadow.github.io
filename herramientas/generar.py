@@ -10,6 +10,7 @@ LINKEDIN, GITHUB = "https://www.linkedin.com/in/israelmp92/", "https://github.co
 PROYECTOS = json.loads((RAIZ / "contenido/proyectos.json").read_text(encoding="utf8"))
 DECISIONES = json.loads((RAIZ / "contenido/decisiones.json").read_text(encoding="utf8"))
 CV = json.loads((RAIZ / "contenido/cv.json").read_text(encoding="utf8"))
+LABORATORIO = json.loads((RAIZ / "contenido/laboratorio.json").read_text(encoding="utf8"))
 POR_ID = {p["id"]: p for p in PROYECTOS}
 FUENTE = ImageFont.load_default_imagefont()
 MENU = [("proyectos.html", "Proyectos"), ("infraestructura.html", "Infraestructura"), ("decisiones.html", "Decisiones"), ("cv.html", "CV")]
@@ -138,7 +139,7 @@ def inicio():
 <p><a class="ir" href="proyectos.html">Ver los {len(PROYECTOS)} proyectos</a></p></section>
 
 <section><h2>{rotulo("Marcador")}</h2>
-<p class="intro">Resultados medidos en el trabajo, no en una presentación. El resto está en <a href="cv.html">mi CV</a>.</p>
+<p class="intro">Resultados medidos en el trabajo, no en una presentación. El resto está en <a href="cv.html">mi CV</a>, y las pruebas de mis proyectos, en <a href="laboratorio.html">el laboratorio</a>.</p>
 <ul class="marcador">{marcador}</ul></section>
 
 <section><h2>{rotulo("Inventario")}</h2>
@@ -159,7 +160,7 @@ def inicio():
 <ul class="reglas"><li><b>Primero el plan.</b> En lo grande, no se escribe código hasta que lo apruebo.</li><li><b>Reglas por escrito.</b> Cada proyecto tiene sus normas, y valen para los dos.</li><li><b>Reviso antes de integrar.</b> Pruebas, análisis estático y revisión del cambio.</li><li><b>Los secretos no se comparten.</b> Lo delicado necesita mi permiso.</li></ul></section>
 
 <section><h2>{rotulo("Equipo de guardia")}</h2>
-<div class="equipo">{bichos}<figure><span class="bicho huevo" id="huevo" role="img" aria-label="Criatura digital que va cambiando de forma"></span><figcaption><b>Becario digital</b>Aún no sabe qué quiere ser de mayor.</figcaption></figure></div></section>"""
+<div class="equipo">{bichos}</div></section>"""
     cabecera = f'<header class="portada"><div class="cielo" role="img" aria-label="Lago japonés al anochecer en pixel art, con un torii, una pagoda, un cerezo y un monte nevado"></div><div class="titulo"><h1>{rotulo("Israel Molina")}</h1><p>Desarrollador full stack con foco en backend</p></div></header>\n'
     persona = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Israel Molina Pulpón", "alternateName": "isra9shadow", "jobTitle": "Desarrollador full stack",
                "url": URL, "image": URL + "img/compartir.png", "sameAs": [LINKEDIN, GITHUB], "knowsAbout": ["PHP", "Symfony", "Laravel", "Java", "Spring Boot", "React", "TypeScript", "Docker", "Integración continua"]}}
@@ -180,6 +181,7 @@ def proyectos():
             continue
         c = p["caso"]
         estado = "".join(f"<div><h3>{t}</h3>{lista(c[k], 'puntos')}</div>" for k, t in (("hecho", "Hecho"), ("curso", "En curso"), ("pendiente", "Sin empezar")) if c[k])
+        pruebas = '\n<section><h2>Pruebas</h2><p>El motor fiscal y los contratos tienen sus resultados en <a href="../laboratorio.html">el laboratorio</a>.</p></section>' if p["id"] == "tpv" else ""
         dec = "".join(f'<li><a class="ir" href="../decisiones.html#{d["id"]}">{e(d["titulo"])}</a></li>' for d in DECISIONES if d["id"] in c["decisiones"])
         pagina(f"proyectos/{p['id']}.html", f"{p['titulo']}: cómo está hecho", p["resumen"], f"""<p class="migas"><a href="../proyectos.html">Proyectos</a></p>
 <h1>{rotulo(p["titulo"])}</h1>
@@ -189,7 +191,7 @@ def proyectos():
 <section><h2>Cómo lo resolví</h2>{lista(c["solucion"], "puntos")}</section>
 <section><h2>Las piezas</h2>{capas(c["partes"])}</section>
 <section><h2>En qué punto está</h2><div class="columnas">{estado}</div></section>
-<section><h2>Lo difícil</h2><p>{e(c["reto"])}</p></section>
+<section><h2>Lo difícil</h2><p>{e(c["reto"])}</p></section>{pruebas}
 <section><h2>Decisiones</h2><ul class="enlaces">{dec}</ul></section>""")
 
 
@@ -209,6 +211,18 @@ def decisiones():
 {fichas}""")
 
 
+def laboratorio():
+    fichas = ""
+    for x in LABORATORIO:
+        anio, mes, dia = x["fecha"].split("-")
+        enlace = f'<p><a class="ir" href="{x["enlace"][0]}">{e(x["enlace"][1])}</a></p>' if "enlace" in x else ""
+        fichas += f"""<article class="decision"><h2>{e(x["titulo"])}</h2><div class="marcador"><div><b>{e(x["resultado"])}</b><p>{e(x["que"])}</p><p class="pila"><time datetime="{x["fecha"]}">{dia}/{mes}/{anio}</time></p></div></div>
+<dl><dt>Reto</dt><dd>{e(x["reto"])}</dd><dt>Qué se prueba</dt><dd>{lista(x["pruebas"], "puntos")}</dd><dt>Límite</dt><dd>{e(x["limite"])}</dd><dt>Contexto</dt><dd>{e(x["contexto"])}{enlace}</dd></dl></article>"""
+    pagina("laboratorio.html", "Laboratorio de pruebas de Israel Molina", "Resultados de pruebas reales con su fecha, su contexto y lo que no demuestran.", f"""<h1>{rotulo("Laboratorio")}</h1>
+<p class="intro">Resultados que he vuelto a ejecutar antes de publicarlos. Cada uno dice cuándo, sobre qué y qué no demuestra.</p>
+{fichas}""")
+
+
 def infraestructura():
     pagina("infraestructura.html", "Infraestructura y servidor propio de Israel Molina", "Un servidor propio con Unraid y Docker: red, despliegue con Jenkins, control de calidad, copias comprobadas y monitorización.", f"""<h1>{rotulo("La base secreta")}</h1>
 <p class="intro">Un servidor en casa con usuarios de verdad: mi familia, que avisa antes que cualquier monitor. Lo administro entero, desde los discos hasta el despliegue.</p>
@@ -223,15 +237,16 @@ def infraestructura():
 <dt>Recursos</dt><dd>Límites por contenedor y tareas pesadas de noche. Seis núcleos dan para mucho si nadie acapara.</dd>
 <dt>IA local</dt><dd>Modelos con Ollama en la gráfica, por turnos con el resto de servicios que la usan.</dd></dl></section>
 <section><h2>El equipo</h2>{lista(["Unraid", "6 núcleos y 12 hilos", "32 GB de RAM", "RTX 4060", "NVMe", "Discos con paridad"])}</section>
-<section><h2>Para qué sirve</h2><p>Fotos y nube de la familia, domótica, biblioteca multimedia, correo archivado y mis propias aplicaciones, con su integración continua.</p></section>""")
+<section><h2>Para qué sirve</h2><p>Fotos y nube de la familia, domótica, biblioteca multimedia, correo archivado y mis propias aplicaciones, con su integración continua.</p></section>
+<section><h2>Lo que falta</h2><p>Es un solo servidor, sin alta disponibilidad. En <a href="{GITHUB}/isra9shadow/blob/main/plataforma-devops.md">este caso técnico</a> cuento el recorrido completo de un cambio, lo que aprendí por las malas y los límites que conozco.</p></section>""")
 
 
 def main():
-    inicio(); curriculum(); proyectos(); decisiones(); infraestructura()
+    inicio(); curriculum(); proyectos(); decisiones(); laboratorio(); infraestructura()
     pagina("404.html", "Página no encontrada", "Esta página no existe.", f'<h1>{rotulo("404")}</h1><p class="intro">Aquí no hay nada. Taro jura que no ha tocado ningún cable.</p><p><a class="boton" href="index.html">Volver al inicio</a></p>', indexar=False)
     for puerta in ("admin", "wp-admin", "phpmyadmin"):
         trampa(puerta)
-    rutas = ["", "proyectos.html", "infraestructura.html", "decisiones.html", "cv.html"] + [f"proyectos/{p['id']}.html" for p in PROYECTOS if "caso" in p]
+    rutas = ["", "proyectos.html", "infraestructura.html", "decisiones.html", "laboratorio.html", "cv.html"] + [f"proyectos/{p['id']}.html" for p in PROYECTOS if "caso" in p]
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{URL}{r}</loc></url>\n" for r in rutas) + "</urlset>\n", encoding="utf8", newline="\n")
     (RAIZ / "robots.txt").write_text(f"# Hola, robot. Lo interesante para ti está en /llms.txt\n# En /admin/ no hay nada. De verdad. No mires.\nUser-agent: *\nDisallow: /admin/\nDisallow: /wp-admin/\nDisallow: /phpmyadmin/\nSitemap: {URL}sitemap.xml\n", encoding="utf8", newline="\n")
 

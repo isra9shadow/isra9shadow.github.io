@@ -13,23 +13,6 @@ if (filtros) {
   });
 }
 
-// El becario digital: huevo, cría y una forma al azar, sin repetir la anterior.
-const huevo = document.getElementById('huevo');
-if (huevo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const formas = ['kabuto', 'komainu', 'oni'];
-  let paso = 0;
-  let ultima = '';
-  for (const n of ['cria', ...formas]) new Image().src = `img/${n}.svg`;
-  setInterval(() => {
-    paso = (paso + 1) % 3;
-    if (paso === 2) {
-      const otras = formas.filter(f => f !== ultima);
-      ultima = otras[Math.floor(Math.random() * otras.length)];
-    }
-    huevo.style.backgroundImage = `url(img/${['huevo', 'cria', ultima][paso]}.svg)`;
-  }, 3000);
-}
-
 // Para quien abre la consola
 console.log(`%c
   /\\_/\\

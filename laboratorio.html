@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+   /\_/\    Hola, tú que miras el código fuente. Me caes bien.
+  ( o.o )   Esta es Mei. Está revisando tu indentación.
+   > ^ <    Hay más cosas en la consola. Y un truco de los de siempre: arriba, arriba, abajo, abajo...
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio de pruebas de Israel Molina</title>
+<meta name="description" content="Resultados de pruebas reales con su fecha, su contexto y lo que no demuestran.">
+<link rel="canonical" href="https://isra9shadow.github.io/laboratorio.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Laboratorio de pruebas de Israel Molina">
+<meta property="og:description" content="Resultados de pruebas reales con su fecha, su contexto y lo que no demuestran.">
+<meta property="og:url" content="https://isra9shadow.github.io/laboratorio.html">
+<meta property="og:image" content="https://isra9shadow.github.io/img/compartir.png">
+<meta property="og:image:alt" content="Avatar de Israel Molina en pixel art delante de un lago japonés">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1c1740">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="laboratorio.html#contenido">Ir al contenido</a>
+<nav aria-label="Principal"><a class="marca" href="index.html"><span class="cara" aria-hidden="true"></span>Israel Molina</a><ul><li><a href="proyectos.html">Proyectos</a></li><li><a href="infraestructura.html">Infraestructura</a></li><li><a href="decisiones.html">Decisiones</a></li><li><a href="cv.html">CV</a></li></ul></nav>
+<main id="contenido">
+<h1><svg class="rotulo" style="--w:65;--h:7" viewBox="0 0 65 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M11 0h3v1h-3zM37 0h2v1h-2zM56 0h2v1h-2zM0 1h3v1h-3zM12 1h2v1h-2zM37 1h2v1h-2zM0 2h2v1h-2zM7 2h3v1h-3zM12 2h4v1h-4zM19 2h3v1h-3zM24 2h2v1h-2zM27 2h3v1h-3zM31 2h3v1h-3zM36 2h5v1h-5zM43 2h3v1h-3zM48 2h2v1h-2zM51 2h7v1h-7zM61 2h3v1h-3zM0 3h2v1h-2zM6 3h2v1h-2zM9 3h2v1h-2zM12 3h2v1h-2zM15 3h2v1h-2zM18 3h2v1h-2zM21 3h2v1h-2zM25 3h3v1h-3zM29 3h3v1h-3zM33 3h2v1h-2zM37 3h2v1h-2zM42 3h2v1h-2zM45 3h2v1h-2zM49 3h3v1h-3zM53 3h1v1h-1zM56 3h2v1h-2zM60 3h2v1h-2zM63 3h2v1h-2zM0 4h2v1h-2zM7 4h4v1h-4zM12 4h2v1h-2zM15 4h2v1h-2zM18 4h2v1h-2zM21 4h2v1h-2zM25 4h2v1h-2zM31 4h4v1h-4zM37 4h2v1h-2zM42 4h2v1h-2zM45 4h2v1h-2zM49 4h2v1h-2zM56 4h2v1h-2zM60 4h2v1h-2zM63 4h2v1h-2zM0 5h2v1h-2zM3 5h2v1h-2zM6 5h2v1h-2zM9 5h2v1h-2zM12 5h2v1h-2zM15 5h2v1h-2zM18 5h2v1h-2zM21 5h2v1h-2zM25 5h2v1h-2zM30 5h2v1h-2zM33 5h2v1h-2zM37 5h2v1h-2zM40 5h4v1h-4zM45 5h2v1h-2zM49 5h2v1h-2zM56 5h2v1h-2zM60 5h2v1h-2zM63 5h2v1h-2zM0 6h5v1h-5zM6 6h10v1h-10zM19 6h3v1h-3zM24 6h4v1h-4zM30 6h6v1h-6zM38 6h3v1h-3zM43 6h3v1h-3zM48 6h4v1h-4zM54 6h6v1h-6zM61 6h3v1h-3z"/></svg><span class="solo-voz">Laboratorio</span></h1>
+<p class="intro">Resultados que he vuelto a ejecutar antes de publicarlos. Cada uno dice cuándo, sobre qué y qué no demuestra.</p>
+<article class="decision"><h2>Motor fiscal del TPV</h2><div class="marcador"><div><b>141 de 141</b><p>pruebas superadas, en 11 ficheros. Sin errores de tipos ni avisos de estilo.</p><p class="pila"><time datetime="2026-12-23">23/12/2026</time></p></div></div>
+<dl><dt>Reto</dt><dd>Cada venta genera un registro fiscal encadenado con el anterior. Un céntimo o un carácter mal puesto lo invalida.</dd><dt>Qué se prueba</dt><dd><ul class="puntos"><li>Cada XML se valida contra los esquemas oficiales, guardados con su SHA-256 para detectar cambios.</li><li>La huella se compara con los ejemplos de la especificación.</li><li>El desglose de IVA se comprueba para todos los importes de 1 a 5.000 céntimos, al 4, al 10 y al 21 %.</li><li>Una respuesta manipulada no puede bloquear el servidor ni darse por buena.</li></ul></dd><dt>Límite</dt><dd>Está probado contra un servicio simulado, no contra el real.</dd><dt>Contexto</dt><dd>Vitest y TypeScript, en una copia limpia del código del 14 de diciembre de 2026. El repositorio es privado.</dd></dl></article><article class="decision"><h2>Dinero y contratos del TPV</h2><div class="marcador"><div><b>366 de 366</b><p>pruebas superadas, en 14 ficheros.</p><p class="pila"><time datetime="2026-12-23">23/12/2026</time></p></div></div>
+<dl><dt>Reto</dt><dd>El local, la aplicación de venta y el motor fiscal tienen que entender lo mismo por «precio», «línea» o «empleado».</dd><dt>Qué se prueba</dt><dd><ul class="puntos"><li>El dinero va en céntimos enteros y rechaza decimales.</li><li>Los contratos validan los datos al entrar, no al fallar.</li><li>Carta, modificadores, inventario, márgenes y permisos de empleados.</li></ul></dd><dt>Límite</dt><dd>Prueba las reglas, no la pantalla.</dd><dt>Contexto</dt><dd>Vitest y Zod, en la misma copia limpia.</dd></dl></article><article class="decision"><h2>Esta web</h2><div class="marcador"><div><b>100 de 100</b><p>en accesibilidad, buenas prácticas y SEO, con Lighthouse en móvil y en cuatro páginas. En rendimiento, de 87 a 100: la portada es la que más varía, por las animaciones.</p><p class="pila"><time datetime="2026-12-23">23/12/2026</time></p></div></div>
+<dl><dt>Reto</dt><dd>Animada y en pixel art, pero ligera y usable con teclado o lector de pantalla.</dd><dt>Qué se prueba</dt><dd><ul class="puntos"><li>Cada cambio comprueba enlaces, anclas, orden de encabezados y que no se cuele ningún dato privado.</li><li>También comprueba que el HTML publicado sale del contenido.</li><li>Sin desbordes a 320, 390 y 1280 píxeles de ancho.</li></ul></dd><dt>Límite</dt><dd>Lighthouse no sustituye a una persona usando un lector de pantalla.</dd><dt>Contexto</dt><dd>Esto lo puedes repetir: el código es público.<p><a class="ir" href="https://github.com/isra9shadow/isra9shadow.github.io/actions">Ver las comprobaciones</a></p></dd></dl></article>
+</main>
+<footer><p>¿Buscas a alguien para tu equipo?</p><p><a href="https://www.linkedin.com/in/israelmp92/">Escríbeme por LinkedIn</a><a href="cv.html">CV</a><a href="https://github.com/isra9shadow">GitHub</a></p></footer>
+<script src="sitio.js" defer></script>
+</body>
+</html>

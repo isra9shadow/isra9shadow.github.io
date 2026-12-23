@@ -6,4 +6,4 @@
 - Cada afirmación necesita respaldo en el proyecto. Lo que no está hecho se dice: «En desarrollo», «Sin empezar».
 - Sin cifras de pruebas o cobertura que no se puedan repetir.
 - Animaciones siempre activas y sin botón de pausa; se respeta `prefers-reduced-motion`.
-- Textos en español, frases cortas y humor seco. Las criaturas son dibujos propios, no personajes con derechos.
+- Textos en español, frases cortas y humor seco.
