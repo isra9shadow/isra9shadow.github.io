@@ -103,7 +103,7 @@ figure{display:flex;align-items:center;gap:22px}figcaption b{display:block}
 @keyframes parpadea-gato{0%{background-position:0 0}94%{background-position:-128px 0}}
 
 footer{padding:48px 20px;text-align:center;background:#1c1740;color:#fdeef2}
-footer p{margin:auto}footer a{display:inline-block;margin:8px 12px;padding:10px;color:#ff9db8}
+footer p{margin:auto}footer .visitas{margin-top:16px;font-size:15px}footer a{display:inline-block;margin:8px 12px;padding:10px;color:#ff9db8}
 
 @media(max-width:700px){
 :root{--px:3px}h1 .rotulo{--px:4px}

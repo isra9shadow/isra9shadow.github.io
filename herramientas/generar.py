@@ -83,8 +83,9 @@ def pagina(ruta, titulo, descripcion, cuerpo, cabecera="", datos=None, indexar=T
 {cabecera}<main id="contenido">
 {cuerpo}
 </main>
-<footer><p>¿Buscas a alguien para tu equipo?</p><p><a href="{LINKEDIN}">Escríbeme por LinkedIn</a><a href="{raiz}cv.html">CV</a><a href="{GITHUB}">GitHub</a></p></footer>
+<footer><p>¿Buscas a alguien para tu equipo?</p><p><a href="{LINKEDIN}">Escríbeme por LinkedIn</a><a href="{raiz}cv.html">CV</a><a href="{GITHUB}">GitHub</a></p><p class="visitas">Cuento visitas con Cloudflare Web Analytics, sin cookies.</p></footer>
 <script src="{raiz}sitio.js" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token":"6493ed456b2c41afafa61d6bca53f22e"}}'></script>
 </body>
 </html>
 """, encoding="utf8", newline="\n")
