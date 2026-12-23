@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infraestructura y servidor propio de Israel Molina</title>
+<meta name="description" content="Un servidor propio con Unraid y Docker: red, despliegue con Jenkins, control de calidad, copias comprobadas y monitorización.">
+<link rel="canonical" href="https://isra9shadow.github.io/infraestructura.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Infraestructura y servidor propio de Israel Molina">
+<meta property="og:description" content="Un servidor propio con Unraid y Docker: red, despliegue con Jenkins, control de calidad, copias comprobadas y monitorización.">
+<meta property="og:url" content="https://isra9shadow.github.io/infraestructura.html">
+<meta property="og:image" content="https://isra9shadow.github.io/img/compartir.png">
+<meta property="og:image:alt" content="Avatar de Israel Molina en pixel art delante de un lago japonés">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1c1740">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="infraestructura.html#contenido">Ir al contenido</a>
+<nav aria-label="Principal"><a class="marca" href="index.html"><span class="cara" aria-hidden="true"></span>Israel Molina</a><ul><li><a href="proyectos.html">Proyectos</a></li><li><a href="infraestructura.html" aria-current=page>Infraestructura</a></li><li><a href="decisiones.html">Decisiones</a></li></ul></nav>
+<main id="contenido">
+<h1><svg class="rotulo" style="--w:90;--h:7" viewBox="0 0 90 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M17 0h3v1h-3zM79 0h2v1h-2zM0 1h3v1h-3zM18 1h2v1h-2zM79 1h2v1h-2zM0 2h2v1h-2zM7 2h3v1h-3zM18 2h4v1h-4zM25 2h3v1h-3zM31 2h4v1h-4zM37 2h3v1h-3zM49 2h4v1h-4zM55 2h3v1h-3zM61 2h3v1h-3zM66 2h2v1h-2zM69 2h3v1h-3zM73 2h3v1h-3zM78 2h5v1h-5zM85 2h3v1h-3zM0 3h2v1h-2zM6 3h2v1h-2zM9 3h2v1h-2zM18 3h2v1h-2zM21 3h2v1h-2zM24 3h2v1h-2zM27 3h2v1h-2zM30 3h3v1h-3zM36 3h2v1h-2zM39 3h2v1h-2zM48 3h3v1h-3zM54 3h2v1h-2zM57 3h2v1h-2zM60 3h2v1h-2zM63 3h2v1h-2zM67 3h3v1h-3zM71 3h3v1h-3zM75 3h2v1h-2zM79 3h2v1h-2zM84 3h2v1h-2zM87 3h2v1h-2zM0 4h2v1h-2zM7 4h4v1h-4zM18 4h2v1h-2zM21 4h2v1h-2zM25 4h4v1h-4zM31 4h4v1h-4zM36 4h5v1h-5zM49 4h4v1h-4zM54 4h5v1h-5zM60 4h2v1h-2zM67 4h2v1h-2zM72 4h5v1h-5zM79 4h2v1h-2zM85 4h4v1h-4zM0 5h2v1h-2zM3 5h2v1h-2zM6 5h2v1h-2zM9 5h2v1h-2zM18 5h2v1h-2zM21 5h2v1h-2zM24 5h2v1h-2zM27 5h2v1h-2zM33 5h5v1h-5zM51 5h5v1h-5zM60 5h2v1h-2zM63 5h2v1h-2zM67 5h2v1h-2zM72 5h2v1h-2zM79 5h2v1h-2zM82 5h4v1h-4zM87 5h2v1h-2zM0 6h5v1h-5zM6 6h6v1h-6zM17 6h5v1h-5zM24 6h11v1h-11zM37 6h4v1h-4zM48 6h5v1h-5zM55 6h4v1h-4zM61 6h3v1h-3zM66 6h4v1h-4zM73 6h4v1h-4zM80 6h3v1h-3zM84 6h6v1h-6z"/></svg><span class="solo-voz">La base secreta</span></h1>
+<p class="intro">Un servidor en casa con usuarios de verdad: mi familia, que avisa antes que cualquier monitor. Lo administro entero, desde los discos hasta el despliegue.</p>
+<p class="nota">Aquí no hay direcciones, versiones ni accesos. Lo cuento por capas a propósito.</p>
+<section><h2>De la calle al disco</h2><ol class="capas"><li><b>Entrada</b><span>Un túnel cifrado. Lo privado pide identificarse antes de llegar a la aplicación.</span></li><li><b>Proxy</b><span>Traefik reparte cada nombre a su aplicación.</span></li><li><b>Aplicaciones</b><span>Un proyecto, un Docker Compose. Cada uno con su red y sus límites de memoria.</span></li><li><b>Datos</b><span>MySQL, PostgreSQL y Redis compartidos, con una base de datos y un usuario por proyecto.</span></li><li><b>Almacenamiento</b><span>Discos con paridad para lo grande y NVMe para lo rápido.</span></li></ol></section>
+<section><h2>Del commit a producción</h2><ol class="capas"><li><b>Subo el cambio</b><span>Jenkins lo recoge.</span></li><li><b>Pruebas</b><span>Con cobertura y resultados. Si no llegan, falla.</span></li><li><b>Análisis</b><span>SonarQube, dependencias, secretos y configuración.</span></li><li><b>Despliegue</b><span>Solo si todo lo anterior pasa.</span></li><li><b>Comprobación</b><span>La aplicación tiene que responder antes de darla por buena.</span></li></ol>
+<p>Lo del informe que falta tiene su historia: <a href="decisiones.html#control-sin-datos">un control sin datos también suspende</a>.</p></section>
+<section><h2>Qué cuido cada día</h2>
+<dl class="cuidados"><dt>Copias</dt><dd>Cifradas y con restic, varias veces al día, con otra copia en un segundo equipo que solo deja añadir. Restauré bases de datos en contenedores desechables para comprobar que servían (octubre de 2026).</dd>
+<dt>Monitorización</dt><dd>Prometheus, Loki y Grafana. Lo importante avisa al móvil; lo demás espera en un panel.</dd>
+<dt>Seguridad</dt><dd>Secretos fuera de los repositorios, permisos mínimos por servicio y análisis de vulnerabilidades en las imágenes propias.</dd>
+<dt>Recursos</dt><dd>Límites por contenedor y tareas pesadas de noche. Seis núcleos dan para mucho si nadie acapara.</dd>
+<dt>IA local</dt><dd>Modelos con Ollama en la gráfica, por turnos con el resto de servicios que la usan.</dd></dl></section>
+<section><h2>El equipo</h2><ul class="fichas"><li>Unraid</li><li>6 núcleos y 12 hilos</li><li>32 GB de RAM</li><li>RTX 4060</li><li>NVMe</li><li>Discos con paridad</li></ul></section>
+<section><h2>Para qué sirve</h2><p>Fotos y nube de la familia, domótica, biblioteca multimedia, correo archivado y mis propias aplicaciones, con su integración continua.</p></section>
+</main>
+<footer><p>¿Buscas a alguien para tu equipo?</p><p><a href="https://www.linkedin.com/in/israelmp92/">Escríbeme por LinkedIn</a><a href="https://github.com/isra9shadow">GitHub</a></p></footer>
+
+</body>
+</html>

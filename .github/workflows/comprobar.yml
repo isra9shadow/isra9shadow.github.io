@@ -1,0 +1,15 @@
+name: Comprobar
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  sitio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow==12.3.0
+      - run: python herramientas/generar.py
+      - name: Lo publicado coincide con el contenido
+        run: git diff --exit-code
+      - run: python herramientas/comprobar.py

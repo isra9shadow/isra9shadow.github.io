@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://isra9shadow.github.io/sitemap.xml
