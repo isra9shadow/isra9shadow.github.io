@@ -1,3 +1,7 @@
+# Hola, robot. Lo interesante para ti está en /llms.txt
+# En /admin/ no hay nada. De verdad. No mires.
 User-agent: *
-Allow: /
+Disallow: /admin/
+Disallow: /wp-admin/
+Disallow: /phpmyadmin/
 Sitemap: https://isra9shadow.github.io/sitemap.xml

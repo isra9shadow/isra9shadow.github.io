@@ -36,7 +36,7 @@ class Pagina(HTMLParser):
 
 
 def main():
-    paginas = {p: Pagina(p.read_text(encoding="utf8")) for p in [*RAIZ.glob("*.html"), *RAIZ.glob("proyectos/*.html")]}
+    paginas = {p: Pagina(p.read_text(encoding="utf8")) for p in [*RAIZ.glob("*.html"), *RAIZ.glob("*/*.html")]}
     fallos = []
     for ruta, p in paginas.items():
         n = ruta.relative_to(RAIZ).as_posix()
@@ -45,7 +45,9 @@ def main():
             fallos.append(f"{n}: encabezados desordenados {p.titulos}")
         if len(p.ids) != len(set(p.ids)):
             fallos.append(f"{n}: id repetido")
-        if n != "404.html" and not 50 <= len(p.meta.get("description", "")) <= 170:
+        if n in {"404.html"} or n.endswith("/index.html"):
+            pass
+        elif not 50 <= len(p.meta.get("description", "")) <= 170:
             fallos.append(f"{n}: descripción de {len(p.meta.get('description', ''))} caracteres")
         for h in p.enlaces:
             if re.match("https?:|/$", h):

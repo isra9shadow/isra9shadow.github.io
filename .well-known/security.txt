@@ -1,0 +1,5 @@
+# Solo hay ficheros estáticos, pero si ves algo raro, dímelo.
+Contact: https://www.linkedin.com/in/israelmp92/
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: es
+Canonical: https://isra9shadow.github.io/.well-known/security.txt

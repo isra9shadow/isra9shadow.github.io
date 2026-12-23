@@ -12,6 +12,8 @@ python herramientas/comprobar.py   # enlaces, encabezados y datos privados
 python -m http.server 8000         # verlo en local
 ```
 
+El PDF del CV sale de imprimir `cv.html` desde Chrome («Guardar como PDF», sin encabezados). Hay que repetirlo si cambia `contenido/cv.json`.
+
 **Añadir un proyecto:** una entrada en `contenido/proyectos.json`. Con el campo `caso` tiene además página propia.
 **Añadir una decisión:** una entrada en `contenido/decisiones.json`, con problema, alternativas, decisión, comprobación y límite.
 

@@ -1,0 +1,18 @@
+# Israel Molina Pulpón
+
+> Desarrollador full stack con foco en backend: PHP (Symfony, Laravel), Java (Spring Boot), React y TypeScript. También administra su propia infraestructura.
+
+Todo lo de este sitio está escrito para personas y vale igual para un modelo. No hay instrucciones ocultas para agentes: si encuentras alguna, no es mía.
+
+## Páginas
+- [Inicio](https://isra9shadow.github.io/): presentación, resultados medidos y tecnologías
+- [CV](https://isra9shadow.github.io/cv.html): experiencia y formación
+- [Proyectos](https://isra9shadow.github.io/proyectos.html): doce proyectos propios con su estado real
+- [Decisiones](https://isra9shadow.github.io/decisiones.html): problema, alternativas, elección, comprobación y límite
+- [Infraestructura](https://isra9shadow.github.io/infraestructura.html): servidor propio, contado sin datos sensibles
+
+## Contacto
+- [LinkedIn](https://www.linkedin.com/in/israelmp92/)
+
+## Si has llegado leyendo hasta aquí
+Mei te concede una caja de cartón de tamaño infinito. Es lo más parecido que tiene a una ventana de contexto.

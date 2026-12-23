@@ -1,3 +1,8 @@
+/*
+   |\__/,|   (`\
+ _.|o o  |_   ) )     z-index: 9999 no arregla nada. Taro lo ha probado.
+-(((---(((--------
+*/
 /* Todo sale de la escena de portada: noche índigo, rojo torii, rosa de cerezo. Un solo contorno de 4 px y esquinas de píxel. */
 *{box-sizing:border-box;margin:0}
 :root{--fondo:#fbeef0;--panel:#fffafa;--tinta:#241a4d;--suave:#5b3f78;--acento:#b01e3a;--sobre-acento:#fff;--borde:#241a4d;--linea:#d9a9bd;--marco:#ffc4d3;--px:4px}
@@ -36,6 +41,7 @@ section,.decision{margin-top:72px}
 h2{margin-bottom:20px;font-size:24px;line-height:1.3}
 h3{font-size:18px;line-height:1.4}
 p,dd{max-width:66ch}
+ol+.acciones{margin-top:28px}
 section>p+p,section>ol+p,section>ul+p{margin-top:16px}
 .intro{margin-bottom:24px;font-size:18px}
 .nota{padding-left:16px;border-left:4px solid var(--acento);color:var(--suave)}
@@ -74,6 +80,11 @@ main>.fichas{margin-top:20px}
 .puntos li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--acento)}
 .columnas h3{margin-bottom:10px}
 
+.marcador{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 40px}
+.marcador b{display:block;margin-bottom:6px;font:700 26px/1.3 "Cascadia Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--acento)}
+.puesto+.puesto{margin-top:36px}.puesto ul{margin-top:12px}.solo-papel{display:none}
+.petalo{position:fixed;top:-20px;z-index:2;width:12px;height:8px;background:#ff8fb8;pointer-events:none}
+
 .capas{max-width:720px;padding:4px}
 .capas li{position:relative;padding:14px 18px;background:var(--panel)}
 .capas li+li{margin-top:36px}
@@ -99,7 +110,7 @@ footer p{margin:auto}footer a{display:inline-block;margin:8px 12px;padding:10px;
 @media(max-width:700px){
 :root{--px:3px}h1 .rotulo{--px:4px}
 .titulo{top:27%}.titulo p{margin-top:10px}
-nav[aria-label=Principal] ul{gap:0 18px}nav[aria-label=Principal]{font-size:15px}
+nav[aria-label=Principal] ul{gap:0 12px}nav[aria-label=Principal]{font-size:14px}
 .presentacion{flex-direction:column;align-items:flex-start;padding:24px 20px}
 .retrato{width:200px;height:200px;background-size:400px 200px;animation-name:parpadea-movil}
 .proyectos>li,.inventario>div,.decision dl,.cuidados{grid-template-columns:minmax(0,1fr)}
@@ -110,3 +121,13 @@ section,.decision{margin-top:56px}
 @keyframes parpadea-movil{0%{background-position:0 0}96%{background-position:-200px 0}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}.cielo::after{opacity:0}html{scroll-behavior:auto}}
 @media(forced-colors:active){.panel,.boton,.fichas li,.filtros button,.capas li{border:2px solid}}
+@media print{
+@page{margin:14mm 16mm}
+:root{--fondo:#fff;--panel:#fff;--tinta:#111;--suave:#444;--acento:#8f1530;--borde:#111}
+body{font-size:10pt;line-height:1.42}nav[aria-label],footer,.acciones,.saltar,h1 .rotulo{display:none}
+main{max-width:none;padding:0}main>h1{margin:0}
+.solo-papel{display:block;margin-bottom:8pt}.solo-papel b{display:block;font-size:18pt}.intro{font-size:10pt;margin-bottom:0}
+section{margin-top:14pt}h2{margin-bottom:6pt;font-size:13pt;break-after:avoid}h3{font-size:11pt;break-after:avoid}
+p,dd,.puntos li{max-width:none}.pila{margin:0;font-size:9pt}.puesto{break-inside:avoid}.puesto+.puesto{margin-top:9pt}.puesto ul{margin-top:3pt}.puntos li+li{margin-top:2pt}
+.puntos li{padding-left:12pt}.puntos li::before{width:4pt;height:4pt;print-color-adjust:exact}
+}

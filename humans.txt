@@ -1,0 +1,12 @@
+/* EQUIPO */
+Israel Molina: código, servidor y pizza
+Claude: teclear rápido y preguntar mucho
+Mei: revisión de código (se sienta encima)
+Taro: seguridad física (tira cosas para comprobar la gravedad)
+
+/* AGRADECIMIENTOS */
+Tsuki y Bubu, siempre en el equipo
+
+/* SITIO */
+Idioma: español
+Hecho con: HTML, CSS, algo de JavaScript y 40 píxeles de barba
