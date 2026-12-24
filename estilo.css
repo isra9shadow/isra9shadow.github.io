@@ -103,6 +103,10 @@ dt{font-weight:700}
 .indice a{display:inline-block;padding:8px 0}
 
 .bicho{display:block;margin:4px 4px 32px;width:128px;height:128px;background:var(--marco) 0 0/256px 128px no-repeat;image-rendering:pixelated}
+.equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px 32px;padding:4px}
+figure{display:flex;align-items:center;gap:22px}figcaption b{display:block}
+.equipo .bicho{flex:none;margin:0}
+.mei{background-image:url(img/mei.png);animation:parpadea-gato 3.7s steps(1) infinite}
 .taro{background-image:url(img/taro.png);animation:parpadea-gato 5.3s steps(1) infinite}
 @keyframes parpadea-gato{0%{background-position:0 0}94%{background-position:-128px 0}}
 

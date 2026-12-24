@@ -7,5 +7,5 @@
 - Sin cifras de pruebas o cobertura que no se puedan repetir.
 - Animaciones siempre activas y sin botón de pausa; se respeta `prefers-reduced-motion`.
 - Sin tono de IA: nada de lemas en negrita, frases ingeniosas ni el mismo dato dos veces en una página.
-- Tono profesional, frases cortas y en español. Las bromas, solo donde hay que buscarlas: consola, código fuente y puertas falsas.
+- Tono profesional, frases cortas y en español. Las bromas, solo donde hay que buscarlas: consola, código fuente y puertas falsas. Única excepción a la vista: Mei y Taro al final de la portada, que no se quitan.
 - La experiencia laboral es lo primero. Si cambia `contenido/cv.json`, se rehace también el PDF.

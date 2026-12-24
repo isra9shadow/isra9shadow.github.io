@@ -186,7 +186,11 @@ def inicio():
 <section><h2>Forma de trabajar</h2>
 <p>Antes de empezar repaso con el cliente los casos del día a día. Prefiero entregar pronto algo que funcione y mejorarlo cuando ya se está usando. Si veo una mejora, la propongo.</p>
 <p>Escribo pruebas, paso análisis estático y busco vulnerabilidades en las dependencias también cuando no hay cambios. <a href="infraestructura.html">Así lo hago en mis proyectos</a>. Anoto las decisiones que cuesta deshacer. <a href="decisiones.html">Aquí hay {len(DECISIONES)}</a>, con lo que descarté en cada una.</p>
-<p>Uso Claude Code a diario. La solución la decido yo, y reviso lo que escribe antes de integrarlo. En equipo, si un compañero se atasca, lo miramos juntos.</p></section>"""
+<p>Uso Claude Code a diario. La solución la decido yo, y reviso lo que escribe antes de integrarlo. En equipo, si un compañero se atasca, lo miramos juntos.</p></section>
+
+<section><h2>Equipo de guardia</h2>
+<div class="equipo"><figure><span class="bicho mei" role="img" aria-label="Mei, gata gris con un ojo azul y otro amarillo"></span><figcaption><b>Mei</b>Revisa el código sentándose encima.</figcaption></figure>
+<figure><span class="bicho taro" role="img" aria-label="Taro, gato siamés de ojos azules"></span><figcaption><b>Taro</b>Seguridad física del servidor.</figcaption></figure></div></section>"""
     cabecera = f'<header class="portada"><div class="cielo" role="img" aria-label="Lago japonés al anochecer en pixel art, con un torii, una pagoda, un cerezo y un monte nevado"></div><div class="titulo"><h1>{rotulo("Israel Molina")}</h1><p>Desarrollador full stack con foco en backend</p></div></header>\n'
     persona = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Israel Molina Pulpón", "alternateName": "isra9shadow", "jobTitle": "Desarrollador full stack",
                "url": URL, "image": URL + "img/compartir.png", "sameAs": [LINKEDIN, GITHUB], "knowsAbout": ["PHP", "Symfony", "Laravel", "Java", "Spring Boot", "React", "TypeScript", "Docker", "Integración continua"]}}
