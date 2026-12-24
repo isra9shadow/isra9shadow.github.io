@@ -13,7 +13,7 @@ def hoja(nombre, dibujar, lado, fotogramas):
         im = Image.new("RGBA", (lado, lado))
         dibujar(ImageDraw.Draw(im), i)
         tira.paste(im, (lado * i, 0))
-    tira.save(IMG / f"{nombre}.png", optimize=True)
+    tira.save(IMG / f"{nombre}.webp", lossless=True, quality=100, method=6)
 
 
 def filas(d, color, tramos):
@@ -119,7 +119,7 @@ hoja("mei", gato(("#8d94a6", "#c3c9d6", "#666d80", "#8d94a6", "#8d94a6", ("#58b7
 hoja("taro", gato(("#f3e3c8", "#fff8ea", "#d3b48e", "#6b4636", "#6b4636", ("#5cc0ff", "#5cc0ff"))), 32, 2)
 
 # Imagen para compartir en redes: la escena con el avatar delante
-escena = Image.open(IMG / "japon-0.png").convert("RGB").crop((40, 0, 269, 120)).resize((1202, 630), Image.NEAREST).crop((0, 0, 1200, 630))
-cara = Image.open(IMG / "avatar.png").crop((0, 0, 40, 40)).resize((480, 480), Image.NEAREST)
+escena = Image.open(IMG / "japon-0.webp").convert("RGB").crop((40, 0, 269, 120)).resize((1202, 630), Image.NEAREST).crop((0, 0, 1200, 630))
+cara = Image.open(IMG / "avatar.webp").crop((0, 0, 40, 40)).resize((480, 480), Image.NEAREST)
 escena.paste(cara, (60, 150), cara)
 escena.save(IMG / "compartir.png", optimize=True)

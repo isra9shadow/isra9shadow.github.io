@@ -1,4 +1,5 @@
 """Comprueba el sitio generado: enlaces, anclas, encabezados, metadatos y datos que no deben publicarse."""
+import gzip
 import re
 import sys
 from html.parser import HTMLParser
@@ -58,7 +59,11 @@ def main():
                 fallos.append(f"{n}: enlace roto {h}")
             elif ancla and ancla not in paginas[f].ids:
                 fallos.append(f"{n}: ancla inexistente {h}")
-    publicos = [f for f in RAIZ.rglob("*") if f.suffix in {".html", ".json", ".css", ".js", ".md", ".xml", ".txt", ".svg", ".yml"} and ".git" not in f.relative_to(RAIZ).parts]
+        if (peso := len(gzip.compress(ruta.read_bytes()))) > 14600:
+            fallos.append(f"{n}: pesa {peso} bytes y no cabe en la primera tanda de 10 paquetes")
+        if re.search(r'rel="stylesheet"|<script src="(?!https:)', ruta.read_text(encoding="utf8")):
+            fallos.append(f"{n}: depende de un fichero que la caché puede tener viejo")
+    publicos = [f for f in RAIZ.rglob("*") if f.suffix in {".html", ".json", ".css", ".js", ".md", ".xml", ".txt", ".svg", ".yml", ".sql"} and ".git" not in f.relative_to(RAIZ).parts]
     for f in publicos:
         texto = f.read_text(encoding="utf8")
         fallos += [f"{f.relative_to(RAIZ)}: {que} ({m.group()})" for que, r in PROHIBIDO.items() for m in re.finditer(r, texto)]

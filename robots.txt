@@ -2,6 +2,9 @@
 # En /admin/ no hay nada. De verdad. No mires.
 User-agent: *
 Disallow: /admin/
+Disallow: /login/
 Disallow: /wp-admin/
 Disallow: /phpmyadmin/
+# La copia de seguridad tampoco la mires.
+Disallow: /backup.sql
 Sitemap: https://isra9shadow.github.io/sitemap.xml

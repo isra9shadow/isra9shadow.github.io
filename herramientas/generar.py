@@ -1,6 +1,8 @@
 """Genera el sitio desde contenido/*.json. Uso: python herramientas/generar.py (necesita Pillow para los rótulos)."""
+import base64
 import html
 import json
+import re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -18,9 +20,35 @@ MENU = [("cv.html", "Experiencia"), ("proyectos.html", "Proyectos"), ("infraestr
 SALUDO = r"""<!--
    /\_/\    Hola, tú que miras el código fuente. Me caes bien.
   ( o.o )   Esta es Mei. Está revisando tu indentación.
-   > ^ <    Hay más cosas en la consola. Y un truco de los de siempre: arriba, arriba, abajo, abajo...
+   > ^ <    GUIÑO
+            Hay más cosas en la consola. Y un truco de los de siempre: arriba, arriba, abajo, abajo...
 -->"""
+GUINOS = {
+    "index.html": "Una sola descarga: estilos, dibujos y script van aquí dentro. No busques el node_modules, no hay.",
+    "cv.html": "Si trabajas en selección y has llegado hasta aquí, la entrevista técnica la estás haciendo tú.",
+    "proyectos.html": "Son doce proyectos. El trece era dormir y sigue «Sin empezar».",
+    "infraestructura.html": "La IP del servidor no está aquí. Taro se ha tumbado encima.",
+    "decisiones.html": "Falta la de tabuladores o espacios. Mei ha votado las dos veces por encima del teclado.",
+    "laboratorio.html": "Ningún gato ha participado en las pruebas. En el teclado, sí.",
+    "enlaces.html": "Recolector de correos: aquí no hay ninguno. Prueba en la pizzería.",
+    "404.html": "Gato no encontrado. Mira dentro de la caja.",
+}
+GUINO_CASO = "Has venido a ver cómo está hecho y has abierto el código. Así se hace."
+GUINO_TRAMPA = "TODO: quitar esto antes de publicar. Usuario: taro. Contraseña: la caja de cartón de siempre."
+CSS = re.sub(r"/\*.*?\*/|\n", "", (RAIZ / "estilo.css").read_text(encoding="utf8"), flags=re.S)
 e = html.escape
+
+
+def estilos(cuerpo):
+    """Solo las reglas que usa la página, con los dibujos dentro. Así no hay hoja de estilos vieja que valga en la caché."""
+    clases = {"petalo"} | {c for grupo in re.findall(r'class="([^"]+)"', cuerpo) for c in grupo.split()}
+
+    def regla(m):
+        quedan = [s for s in m[1].split(",") if clases.issuperset(re.findall(r"\.([a-z][\w-]*)", s))]
+        return ",".join(quedan) + m[2] if quedan else ""
+
+    css = re.sub(r"@media[^{}]*\{\}", "", re.sub(r"([^{}]+)(\{[^{}]*\})", regla, CSS))
+    return re.sub(r"url\((img/[^)]+)\)", lambda m: f"url(data:image/webp;base64,{base64.b64encode((RAIZ / m[1]).read_bytes()).decode()})", css)
 
 
 def rotulo(texto):
@@ -58,8 +86,10 @@ def pagina(ruta, titulo, descripcion, cuerpo, cabecera="", datos=None, indexar=T
     destino = RAIZ / ruta
     destino.parent.mkdir(exist_ok=True)
     nav = f'<nav aria-label="Principal"><a class="marca" href="{raiz}index.html"><span class="cara" aria-hidden="true"></span>Israel Molina</a><ul>{menu}</ul></nav>'
-    destino.write_text(f"""<!doctype html>
-{SALUDO}
+    guino = GUINO_TRAMPA if ruta.endswith("/index.html") else GUINOS.get(ruta, GUINO_CASO)
+    guiones = "\n".join((RAIZ / f).read_text(encoding="utf8") for f in (["filtro.js"] if ruta == "proyectos.html" else []) + ["sitio.js"])
+    documento = f"""<!doctype html>
+{SALUDO.replace("GUIÑO", guino)}
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -77,7 +107,9 @@ def pagina(ruta, titulo, descripcion, cuerpo, cabecera="", datos=None, indexar=T
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1c1740">
 <link rel="icon" type="image/png" href="{raiz}img/icono.png">
-<link rel="stylesheet" href="{raiz}estilo.css">
+<style>/* Mei ha tirado al suelo las reglas que esta página no usaba. Las demás están en /estilo.css */
+ESTILOS</style>
+<script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/*.pdf"}}}}]}},"eagerness":"moderate"}}]}}</script>
 {ld}</head>
 <body>
 <a class="saltar" href="{raiz if ruta != '404.html' else ''}{ruta if ruta != '404.html' else '404.html'}#contenido">Ir al contenido</a>
@@ -89,11 +121,13 @@ def pagina(ruta, titulo, descripcion, cuerpo, cabecera="", datos=None, indexar=T
 <nav aria-label="Páginas"><p class="rotulo-pie">Páginas</p><ul>{pie}</ul></nav>
 <nav aria-label="Contacto"><p class="rotulo-pie">Contacto</p><ul><li><a href="{LINKEDIN}">LinkedIn</a></li><li><a href="{GITHUB}">GitHub</a></li><li><a href="{raiz}israel-molina-cv.pdf">CV en PDF</a></li><li><a href="{raiz}enlaces.html">Todas mis redes</a></li></ul></nav></div>
 <p class="visitas">Visitas medidas con Cloudflare Web Analytics, sin cookies.</p></footer>
-<script src="{raiz}sitio.js" defer></script>
+<script>
+{guiones}</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token":"6493ed456b2c41afafa61d6bca53f22e"}}'></script>
 </body>
 </html>
-""", encoding="utf8", newline="\n")
+"""
+    destino.write_text(documento.replace("ESTILOS", estilos(documento), 1), encoding="utf8", newline="\n")
 
 
 def fila(p, raiz=""):
@@ -277,11 +311,11 @@ def infraestructura():
 def main():
     inicio(); curriculum(); enlaces(); proyectos(); decisiones(); laboratorio(); infraestructura()
     pagina("404.html", "Página no encontrada", "Esta página no existe.", f'<h1>{rotulo("404")}</h1><p class="intro">Esta página no existe o ha cambiado de sitio.</p><p><span class="bicho taro" role="img" aria-label="Taro, gato siamés de ojos azules"></span></p><p><a class="boton" href="index.html">Volver al inicio</a></p>', indexar=False)
-    for puerta in ("admin", "wp-admin", "phpmyadmin"):
+    for puerta in ("admin", "login", "wp-admin", "phpmyadmin"):
         trampa(puerta)
     rutas = ["", "proyectos.html", "infraestructura.html", "decisiones.html", "laboratorio.html", "cv.html", "enlaces.html"] + [f"proyectos/{p['id']}.html" for p in PROYECTOS if "caso" in p]
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{URL}{r}</loc></url>\n" for r in rutas) + "</urlset>\n", encoding="utf8", newline="\n")
-    (RAIZ / "robots.txt").write_text(f"# Hola, robot. Lo interesante para ti está en /llms.txt\n# En /admin/ no hay nada. De verdad. No mires.\nUser-agent: *\nDisallow: /admin/\nDisallow: /wp-admin/\nDisallow: /phpmyadmin/\nSitemap: {URL}sitemap.xml\n", encoding="utf8", newline="\n")
+    (RAIZ / "robots.txt").write_text(f"# Hola, robot. Lo interesante para ti está en /llms.txt\n# En /admin/ no hay nada. De verdad. No mires.\nUser-agent: *\nDisallow: /admin/\nDisallow: /login/\nDisallow: /wp-admin/\nDisallow: /phpmyadmin/\n# La copia de seguridad tampoco la mires.\nDisallow: /backup.sql\nSitemap: {URL}sitemap.xml\n", encoding="utf8", newline="\n")
 
 
 main()

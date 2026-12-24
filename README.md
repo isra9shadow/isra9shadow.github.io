@@ -21,6 +21,7 @@ GitHub Pages publica la rama `main` tal cual. Cada cambio se comprueba en GitHub
 
 ## Por qué así
 
-- **HTML generado y guardado en el repositorio**, sin framework: son ocho páginas y cambian poco. Un generador pequeño se entiende entero.
+- **HTML generado y guardado en el repositorio**, sin framework: son pocas páginas y cambian poco. Un generador pequeño se entiende entero.
+- **Una descarga por página.** El generador mete dentro los dibujos, el script y solo las reglas de `estilo.css` que esa página usa. No hay ficheros sueltos que la caché pueda servir viejos, y `comprobar.py` falla si una página pasa de 14.600 bytes comprimida.
 - **Un contorno de 4 px y esquinas de píxel** en todo, con los colores de la escena de portada. Los temas claro y oscuro siguen al sistema.
 - **Las animaciones no paran**, salvo si el visitante ha pedido menos movimiento en su dispositivo.

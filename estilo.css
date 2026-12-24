@@ -23,12 +23,12 @@ nav[aria-label=Principal] a:hover,nav[aria-label=Principal] a[aria-current]{text
 nav :focus-visible,footer :focus-visible{outline-color:#ff9db8}
 nav[aria-label=Principal] ul{display:flex;flex-wrap:wrap;gap:0 24px}
 .marca{font-weight:700}
-.cara{width:40px;height:40px;background:url(img/avatar.png) 0 0/80px 40px;image-rendering:pixelated}
+.cara{width:40px;height:40px;background:url(img/avatar.webp) 0 0/80px 40px;image-rendering:pixelated}
 
 .portada{position:relative;background:#2a2350}
 .cielo{position:relative;height:clamp(280px,37.5vw,600px)}
-.cielo,.cielo::after{background:url(img/japon-0.png) 88% bottom/cover;image-rendering:pixelated}
-.cielo::after{content:"";position:absolute;inset:0;background-image:url(img/japon-1.png);animation:alterna 1.6s steps(1) infinite}
+.cielo,.cielo::after{background:url(img/japon-0.webp) 88% bottom/cover;image-rendering:pixelated}
+.cielo::after{content:"";position:absolute;inset:0;background-image:url(img/japon-1.webp);animation:alterna 1.6s steps(1) infinite}
 @keyframes alterna{0%{opacity:0}50%{opacity:1}}
 .titulo{position:absolute;left:max(20px,calc(50vw - 480px));top:14%;max-width:calc(100% - 40px);color:#fff6e6}
 .titulo .rotulo{--px:clamp(3px,.62vw,8px)}
@@ -53,7 +53,7 @@ section>p+p,section>ol+p,section>ul+p,section>p+.puntos{margin-top:16px}
 .presentacion{position:relative;display:flex;gap:32px;align-items:center;margin:-40px 4px 0;padding:28px}
 .presentacion p+p{margin-top:14px}
 .lema{font-size:21px;font-weight:700;line-height:1.4}
-.retrato{flex:none;width:240px;height:240px;background:var(--marco) url(img/avatar.png) 0 0/480px 240px;image-rendering:pixelated;animation:parpadea 4.8s steps(1) infinite}
+.retrato{flex:none;width:240px;height:240px;background:var(--marco) url(img/avatar.webp) 0 0/480px 240px;image-rendering:pixelated;animation:parpadea 4.8s steps(1) infinite}
 @keyframes parpadea{0%{background-position:0 0}96%{background-position:-240px 0}}
 .acciones{display:flex;flex-wrap:wrap;gap:16px 20px;padding:8px 4px 4px}
 .boton{display:inline-block;padding:10px 18px;background:var(--acento);color:var(--sobre-acento);font-weight:700;text-decoration:none}
@@ -106,8 +106,8 @@ dt{font-weight:700}
 .equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px 32px;padding:4px}
 figure{display:flex;align-items:center;gap:22px}figcaption b{display:block}
 .equipo .bicho{flex:none;margin:0}
-.mei{background-image:url(img/mei.png);animation:parpadea-gato 3.7s steps(1) infinite}
-.taro{background-image:url(img/taro.png);animation:parpadea-gato 5.3s steps(1) infinite}
+.mei{background-image:url(img/mei.webp);animation:parpadea-gato 3.7s steps(1) infinite}
+.taro{background-image:url(img/taro.webp);animation:parpadea-gato 5.3s steps(1) infinite}
 @keyframes parpadea-gato{0%{background-position:0 0}94%{background-position:-128px 0}}
 
 footer{padding:56px max(20px,calc(50vw - 480px)) 32px;background:#1c1740;color:#fdeef2;font-size:16px}

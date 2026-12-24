@@ -1,29 +1,24 @@
-// Filtro de proyectos. Sin JavaScript se ven todos.
-const filtros = document.getElementById('filtros');
-if (filtros) {
-  const filas = [...document.querySelectorAll('#lista > li')];
-  filtros.hidden = false;
-  filtros.addEventListener('click', ({ target }) => {
-    const boton = target.closest('button');
-    if (!boton) return;
-    const { area } = boton.dataset;
-    for (const b of filtros.children) b.setAttribute('aria-pressed', b === boton);
-    for (const f of filas) f.hidden = area !== '' && !f.dataset.areas.split('|').includes(area);
-    document.getElementById('cuenta').textContent = `${filas.filter(f => !f.hidden).length} proyectos`;
-  });
-}
-
 // Para quien abre la consola
 console.log(`%c
   /\\_/\\
  ( o.o )   ¿Buscando errores? Taro también.
-  > ^ <    Prueba: mei()  taro()  pizza()  contacto()`, 'color:#ff8fb8;font-family:monospace;font-weight:bold');
+  > ^ <    Prueba: mei()  taro()  pizza()  sudo()  peso()  contacto()`, 'color:#ff8fb8;font-family:monospace;font-weight:bold');
 Object.assign(window, {
   mei: () => 'Mei ha revisado tu código. Se ha sentado encima. Aprobado con pelos.',
   taro: () => 'Taro ha desconectado un cable. Dice que ya estaba así.',
   pizza: () => 'La pizza gana. Siempre.',
+  sudo: () => 'Mei no está en el fichero sudoers. Se ha informado del incidente a Taro.',
+  peso: () => {
+    const { transferSize: b } = performance.getEntriesByType('navigation')[0];
+    return b ? `Esta página ha viajado en ${(b / 1024).toFixed(1)} KB, con estilos, dibujos y script dentro. Mei pesa bastante más.` : 'Esta página ha salido de la caché. Mei también se mueve lo justo.';
+  },
   contacto: () => 'https://www.linkedin.com/in/israelmp92/',
 });
+
+// Para quien prueba cosas raras en la dirección. Se mira, no se ejecuta ni se escribe en ningún sitio.
+if (/(<|%3c)script|union.{1,3}select|\.\.(\/|%2f)|('|%27)(\s|\+|%20)*or\b/i.test(location.search + location.hash)) {
+  console.log('Ataque recibido. Daños: 0 bases de datos, porque no hay. Taro ha tirado un vaso, pero eso ya lo iba a hacer.');
+}
 
 // Arriba, arriba, abajo, abajo...
 const truco = 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a';

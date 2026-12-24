@@ -11,7 +11,7 @@
   "contexto":"Vitest y Zod, en la misma copia limpia."},
  {"titulo":"Esta web","fecha":"2026-12-23","resultado":"100 de 100","que":"en accesibilidad, buenas prácticas y SEO, con Lighthouse en móvil y en cuatro páginas. En rendimiento, de 87 a 100: la misma portada, sin cambiar nada, dio las dos cifras en pasadas distintas.",
   "reto":"Animada y en pixel art, pero ligera y usable con teclado o lector de pantalla.",
-  "pruebas":["Cada cambio comprueba enlaces, anclas, orden de encabezados y que no se cuele ningún dato privado.","También comprueba que el HTML publicado sale del contenido.","Sin desbordes a 320, 390 y 1280 píxeles de ancho."],
+  "pruebas":["Cada cambio comprueba enlaces, anclas, orden de encabezados y que no se cuele ningún dato privado.","También comprueba que el HTML publicado sale del contenido.","Sin desbordes a 320, 390 y 1280 píxeles de ancho.","Cada página llega en una descarga de menos de 15 KB, con estilos, dibujos y script dentro. Aparte solo van el icono de la pestaña y el contador de visitas."],
   "limite":"Lighthouse no sustituye a una persona usando un lector de pantalla.",
   "contexto":"Esto lo puedes repetir: el código es público.","enlace":["https://github.com/isra9shadow/isra9shadow.github.io/actions","Ver las comprobaciones"]}
 ]
