@@ -145,7 +145,7 @@ def curriculum():
 
 def enlaces():
     filas = "".join(f'<li><a href="{h}" rel="me"><b>{n}</b><span>{q}</span></a></li>' for n, h, q in REDES)
-    pagina("enlaces.html", "Redes y enlaces de Israel Molina", "Los perfiles de Israel Molina en un solo sitio: LinkedIn, GitHub, Instagram, X y Facebook.", f"""<h1>{rotulo("Mis redes")}</h1>
+    pagina("enlaces.html", "Redes y enlaces de Israel Molina", "Enlaces a los perfiles de Israel Molina en LinkedIn, GitHub, Instagram, X y Facebook.", f"""<h1>{rotulo("Mis redes")}</h1>
 <p class="intro">Para temas de trabajo, mejor por LinkedIn.</p>
 <ul class="redes">{filas}</ul>""")
 
@@ -163,29 +163,30 @@ def inicio():
     destacados = "".join(fila(p) for p in PROYECTOS if p.get("destacado"))
     puestos = "".join(puesto(x, False) for x in CV["experiencia"] if x.get("destacado"))
     cuerpo = f"""<section class="presentacion panel"><span class="retrato" role="img" aria-label="Israel Molina en pixel art: pelo castaño, barba pelirroja y gafas negras"></span><div>
-<p class="lema">Diseño, construyo, despliego y mantengo aplicaciones completas.</p>
-<p>Me dedico al desarrollo a jornada completa desde 2022, con PHP (Symfony y Laravel), Java (Spring Boot), React y TypeScript.</p>
-<p>Empecé en soporte y sistemas, tratando a diario con quien usaba las herramientas. Por eso, antes de programar, pregunto quién lo va a usar y cómo trabaja.</p>
+<p class="lema">Hago aplicaciones web, sobre todo la parte de backend.</p>
+<p>Trabajo con PHP (Symfony y Laravel), Java (Spring Boot), React y TypeScript. Llevo desde 2022 a jornada completa.</p>
+<p>Antes estuve en soporte y sistemas. Allí vi programas que hacían todo lo que se había pedido y aun así estorbaban, así que ahora pregunto quién los va a usar antes de escribir código.</p>
 <p class="acciones"><a class="boton" href="cv.html">Ver experiencia</a><a class="boton claro" href="{LINKEDIN}">Contactar por LinkedIn</a></p></div></section>
 
 <section><h2>Experiencia</h2>
 {puestos}
 <p class="mas"><a class="ir" href="cv.html">Ver la experiencia completa, proyecto a proyecto</a></p></section>
 
-<section><h2>Resultados medidos</h2>
-<p class="intro">Medidos en proyectos de trabajo. En <a href="cv.html">la experiencia</a> está qué hice para llegar a cada uno.</p>
+<section><h2>Resultados</h2>
 <ul class="marcador">{marcador}</ul></section>
 
 <section><h2>Tecnologías</h2>
 {tecnologias()}</section>
 
 <section><h2>Proyectos propios</h2>
-<p class="intro">Fuera del trabajo desarrollo y mantengo mis propias aplicaciones. Estas tres están explicadas por dentro: el problema, las decisiones y lo que falta.</p>
+<p class="intro">Los hago fuera del trabajo. En estos tres explico cómo están construidos y qué les falta.</p>
 <ul class="proyectos">{destacados}</ul>
 <p class="mas"><a class="ir" href="proyectos.html">Ver los {len(PROYECTOS)} proyectos</a></p></section>
 
 <section><h2>Forma de trabajar</h2>
-<ul class="reglas"><li><b>Requisitos antes que código.</b> Aclaro con el cliente quién lo va a usar, para qué y qué casos hay.</li><li><b>Entregas pequeñas.</b> Prefiero poner pronto algo que funcione y mejorarlo con uso real.</li><li><b>Calidad comprobable.</b> Pruebas automáticas, análisis estático y revisión del cambio antes de integrarlo.</li><li><b>Decisiones por escrito.</b> Dejo anotado qué elegí, qué descarté y por qué. <a href="decisiones.html">Aquí hay {len(DECISIONES)} ejemplos</a>.</li><li><b>Trabajo en equipo.</b> Reviso código y, si alguien se atasca, lo miramos juntos.</li><li><b>IA con criterio.</b> Uso Claude Code a diario. Yo decido la solución, reviso lo crítico y lo compruebo con pruebas.</li></ul></section>"""
+<p>Antes de empezar repaso con el cliente los casos del día a día. Prefiero entregar pronto algo que funcione y mejorarlo cuando ya se está usando. Si veo una mejora, la propongo.</p>
+<p>Escribo pruebas, paso análisis estático y anoto las decisiones que cuesta deshacer. <a href="decisiones.html">Aquí hay {len(DECISIONES)}</a>, con lo que descarté en cada una.</p>
+<p>Uso Claude Code a diario. La solución la decido yo, y reviso lo que escribe antes de integrarlo. En equipo, si un compañero se atasca, lo miramos juntos.</p></section>"""
     cabecera = f'<header class="portada"><div class="cielo" role="img" aria-label="Lago japonés al anochecer en pixel art, con un torii, una pagoda, un cerezo y un monte nevado"></div><div class="titulo"><h1>{rotulo("Israel Molina")}</h1><p>Desarrollador full stack con foco en backend</p></div></header>\n'
     persona = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Israel Molina Pulpón", "alternateName": "isra9shadow", "jobTitle": "Desarrollador full stack",
                "url": URL, "image": URL + "img/compartir.png", "sameAs": [LINKEDIN, GITHUB], "knowsAbout": ["PHP", "Symfony", "Laravel", "Java", "Spring Boot", "React", "TypeScript", "Docker", "Integración continua"]}}
@@ -196,7 +197,7 @@ def proyectos():
     areas = sorted({a for p in PROYECTOS for a in p["areas"]})
     filtros = '<button type="button" aria-pressed="true" data-area="">Todos</button>' + "".join(f'<button type="button" aria-pressed="false" data-area="{e(a)}">{e(a)}</button>' for a in areas)
     pagina("proyectos.html", "Proyectos de Israel Molina", "Proyectos propios de backend, full stack, DevOps e IA, con su estado real y las decisiones que hay detrás.", f"""<h1>{rotulo("Proyectos")}</h1>
-<p class="intro">Son proyectos propios. El código es privado porque es para terceros o de uso personal, así que cuento qué resuelve cada uno y en qué estado está.</p>
+<p class="intro">El código es privado, porque son aplicaciones para otras personas o de uso personal.</p>
 <div class="filtros" id="filtros" role="group" aria-label="Filtrar por área" hidden>{filtros}</div>
 <p class="solo-voz" id="cuenta" role="status"></p>
 <h2 class="solo-voz">Lista de proyectos</h2>
@@ -231,7 +232,7 @@ def decisiones():
         fichas += f"""<article class="decision" id="{d['id']}"><h2>{e(d['titulo'])}</h2><p class="pila">{origen}, <time datetime="{d['fecha']}">{mes}/{anio}</time></p>
 <dl><dt>Problema</dt><dd>{e(d['problema'])}</dd><dt>Descarté</dt><dd><ul class="puntos">{alt}</ul></dd><dt>Decidí</dt><dd class="elegida">{e(d['decision'])}</dd><dt>Comprobación</dt><dd>{e(d['validacion'])}</dd><dt>Límite</dt><dd>{e(d['limite'])}</dd></dl></article>"""
     pagina("decisiones.html", "Decisiones técnicas de Israel Molina", "Siete decisiones de ingeniería explicadas: el problema, lo que descarté, lo que elegí, cómo lo comprobé y qué límite tiene.", f"""<h1>{rotulo("Decisiones")}</h1>
-<p class="intro">En mis proyectos dejo escrito por qué elegí algo. Estas son algunas de esas notas, resumidas y sin datos privados.</p>
+<p class="intro">Notas de mis proyectos sobre por qué elegí una solución y qué descarté.</p>
 <nav class="indice" aria-label="Decisiones"><ol>{indice}</ol></nav>
 {fichas}""")
 
@@ -244,20 +245,20 @@ def laboratorio():
         fichas += f"""<article class="decision"><h2>{e(x["titulo"])}</h2><div class="marcador"><div><b>{e(x["resultado"])}</b><p>{e(x["que"])}</p><p class="pila"><time datetime="{x["fecha"]}">{dia}/{mes}/{anio}</time></p></div></div>
 <dl><dt>Reto</dt><dd>{e(x["reto"])}</dd><dt>Qué se prueba</dt><dd>{lista(x["pruebas"], "puntos")}</dd><dt>Límite</dt><dd>{e(x["limite"])}</dd><dt>Contexto</dt><dd>{e(x["contexto"])}{enlace}</dd></dl></article>"""
     pagina("laboratorio.html", "Laboratorio de pruebas de Israel Molina", "Resultados de pruebas reales con su fecha, su contexto y lo que no demuestran.", f"""<h1>{rotulo("Laboratorio")}</h1>
-<p class="intro">Resultados que he vuelto a ejecutar antes de publicarlos. Cada uno dice cuándo, sobre qué y qué no demuestra.</p>
+<p class="intro">Pruebas de mis proyectos que he vuelto a pasar antes de publicarlas, con su fecha y sus límites.</p>
 {fichas}""")
 
 
 def infraestructura():
     pagina("infraestructura.html", "Infraestructura y servidor propio de Israel Molina", "Un servidor propio con Unraid y Docker: red, despliegue con Jenkins, control de calidad, copias comprobadas y monitorización.", f"""<h1>{rotulo("Infraestructura")}</h1>
-<p class="intro">Un servidor propio, en uso diario. Lo administro entero, desde los discos hasta el despliegue.</p>
-<p class="nota">Aquí no hay direcciones, versiones ni accesos. Lo cuento por capas a propósito.</p>
+<p class="intro">Tengo un servidor en casa con mis aplicaciones y las de mi familia. Lo instalé y lo mantengo yo.</p>
+<p class="nota">Por seguridad no publico direcciones ni versiones.</p>
 <section><h2>Arquitectura por capas</h2>{capas([("Entrada", "Un túnel cifrado. Lo privado pide identificarse antes de llegar a la aplicación."), ("Proxy", "Traefik reparte cada nombre a su aplicación."), ("Aplicaciones", "Un proyecto, un Docker Compose. Cada uno con su red y sus límites de memoria."), ("Datos", "MySQL, PostgreSQL y Redis compartidos, con una base de datos y un usuario por proyecto."), ("Almacenamiento", "Discos con paridad para lo grande y NVMe para lo rápido.")])}</section>
 <section><h2>Del commit a producción</h2>{capas([("Subo el cambio", "Jenkins lo recoge."), ("Pruebas", "Con cobertura y resultados. Si no llegan, falla."), ("Análisis", "SonarQube, dependencias, secretos y configuración."), ("Despliegue", "Solo si todo lo anterior pasa."), ("Comprobación", "La aplicación tiene que responder antes de darla por buena.")])}
-<p>Por qué un informe que falta detiene el despliegue: <a href="decisiones.html#control-sin-datos">un control sin datos también suspende</a>.</p></section>
-<section><h2>Qué cuido cada día</h2>
+<p>Si falta un informe, no se despliega. <a href="decisiones.html#control-sin-datos">Aquí explico por qué</a>.</p></section>
+<section><h2>Mantenimiento</h2>
 <dl class="cuidados"><dt>Copias</dt><dd>Cifradas y con restic, varias veces al día, con otra copia en un segundo equipo que solo deja añadir. Restauré bases de datos en contenedores desechables para comprobar que servían (octubre de 2026).</dd>
-<dt>Monitorización</dt><dd>Prometheus, Loki y Grafana. Lo importante avisa al móvil; lo demás espera en un panel.</dd>
+<dt>Monitorización</dt><dd>Prometheus, Loki y Grafana. Los fallos importantes me llegan al móvil.</dd>
 <dt>Seguridad</dt><dd>Secretos fuera de los repositorios, permisos mínimos por servicio y análisis de vulnerabilidades en las imágenes propias.</dd>
 <dt>Recursos</dt><dd>Límites por contenedor y tareas pesadas de noche.</dd>
 <dt>IA local</dt><dd>Modelos con Ollama en la gráfica, por turnos con el resto de servicios que la usan.</dd></dl></section>

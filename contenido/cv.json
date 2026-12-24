@@ -1,24 +1,24 @@
 {
- "resumen": "Desarrollador full stack con más peso en backend. Trabajo con PHP (Symfony y Laravel), Java (Spring Boot), React y TypeScript. Me ocupo del recorrido entero: aclarar los requisitos con el cliente, diseñar, programar, probar, desplegar y mantener.",
+ "resumen": "Trabajo sobre todo en backend, con PHP y Java, y hago también el front cuando el proyecto lo pide. Empecé en soporte y sistemas en 2014 y me dedico al desarrollo a jornada completa desde 2022.",
  "marcador": [
   [
    "4-5 min → 20 s",
-   "Consultas estadísticas con volumen real. Lo que más ayudó fue cambiar el modelo de datos; después, los índices.",
+   "Lo que tardaban unas consultas estadísticas con los datos reales. Cambié el modelo de datos y después ajusté los índices.",
    "Betandeal"
   ],
   [
    "8 h → 1 h al día",
-   "Recogida automática desde más de 40 conexiones. Antes, varias personas cargaban esos datos a mano.",
+   "El tiempo que varias personas dedicaban a cargar datos a mano. Con la recogida automática solo hay que revisarlos.",
    "Betandeal"
   ],
   [
    "110 s → 50 s",
-   "Suite de pruebas sobre MySQL real, dentro de la integración continua.",
+   "Lo que tarda en pasar la suite de pruebas de una plataforma Laravel, con MySQL real.",
    "Extranet"
   ],
   [
-   "+28 % de peticiones",
-   "Peticiones por segundo en pruebas de carga en local, tras corregir dos configuraciones que gastaban CPU de más.",
+   "+28 %",
+   "Peticiones por segundo que aguanta una aplicación Spring Boot, medidas en local. Corregí dos configuraciones que gastaban CPU de más.",
    "Extranet"
   ]
  ],
@@ -29,11 +29,11 @@
    "fechas": "Jun 2025 - actualidad",
    "lugar": "Remoto",
    "destacado": true,
-   "resumen": "Consultora de software. Trabajo en cuatro proyectos de clientes, varios a la vez y por sprints. Aclaro los requisitos con cada cliente, estimo las tareas y reviso código antes de que llegue a producción.",
+   "resumen": "Consultora de software. Trabajo en cuatro proyectos de clientes, varios a la vez y por sprints. Hablo con cada cliente para aclarar los requisitos, estimo las tareas y reviso el código de mis compañeros cuando somos varios.",
    "logros": [
-    "Backend de una plataforma de formación desde cero: Symfony 7.4, arquitectura hexagonal y permisos por roles.",
-    "Laravel de la versión 9 a la 13 en una plataforma SaaS multi-tenant, en tres pasos.",
-    "Una aplicación Spring Boot preparada para funcionar en dos instancias."
+    "He diseñado y construido desde cero el backend de una plataforma de formación, con Symfony y arquitectura hexagonal.",
+    "He subido una plataforma SaaS de Laravel 9 a Laravel 13.",
+    "He preparado una aplicación Spring Boot para funcionar en dos instancias."
    ],
    "stack": [
     "PHP 8",
@@ -108,8 +108,8 @@
    "destacado": true,
    "resumen": "Desarrollador principal de la recogida automática de datos desde más de 40 conexiones con plataformas de afiliación: unos 35.000 registros al día.",
    "logros": [
-    "De unas 8 horas diarias de carga manual entre varias personas a 1 hora de revisión.",
-    "Consultas estadísticas de 4-5 minutos a menos de 20 segundos, con volumen real."
+    "Programé el planificador de tareas y el sistema que evita duplicados y rescata los trabajos atascados.",
+    "Hice, de back a front, el mapeo de campos con fórmulas y la pantalla de incidencias."
    ],
    "stack": [
     "Symfony 5.4",
@@ -187,7 +187,7 @@
    "empresa": "Eikondata, pymes y particulares",
    "fechas": "2014 - 2022",
    "lugar": "",
-   "resumen": "Soporte de primer nivel, servidores, Active Directory, bases de datos SQL, redes y TPV. Tratar a diario con quien usa los programas es la base de cómo trabajo hoy.",
+   "resumen": "Soporte de primer nivel, servidores, Active Directory, bases de datos SQL, redes y TPV. Trataba a diario con quien usaba los programas.",
    "stack": [],
    "puntos": []
   }
