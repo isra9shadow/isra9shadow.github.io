@@ -1,6 +1,6 @@
 [
  {"id":"tpv","titulo":"TPV para hostelería","estado":"En desarrollo","areas":["Full stack","Arquitectura"],"destacado":true,
-  "resumen":"Sigue vendiendo aunque se caiga internet y sincroniza después. Las cañas no esperan al wifi.",
+  "resumen":"Sigue vendiendo aunque se caiga internet y sincroniza después.",
   "stack":["TypeScript","Fastify","Preact","SQLite","Tauri"],
   "caso":{
    "problema":"Un bar no puede dejar de cobrar porque falle la conexión. Además, la barra, las tabletas y los móviles tienen que ver las mismas mesas a la vez.",
@@ -12,18 +12,18 @@
    "reto":"Un nodo por local añade una máquina que puede averiarse. Es el precio de no depender de la conexión, y obliga a tener un plan para cuando falle.",
    "decisiones":["nodo-local","sincronizar-dinero"]}},
  {"id":"finanzas","titulo":"Motor de finanzas personales","estado":"En uso","areas":["Backend"],"destacado":true,
-  "resumen":"Previsión de caja, deudas e importación de extractos sin duplicados. No evita los gastos, pero avisa.",
+  "resumen":"Previsión de caja, deudas e importación de extractos sin duplicados.",
   "stack":["Symfony 7.4","PHP 8.3","Messenger","MySQL","Redis"],
   "caso":{
-   "problema":"Los extractos de cada banco llegan en formatos distintos y a veces repetidos. Si un dato entra mal, la previsión entera miente con mucha seguridad.",
+   "problema":"Los extractos de cada banco llegan en formatos distintos y a veces repetidos. Si un dato entra mal, toda la previsión queda mal.",
    "solucion":["La importación es una máquina de etapas: leer, revisar, confirmar. Lo dudoso espera a una persona.","El saldo se calcula, nunca se guarda. Así no puede descuadrar en silencio.","El trabajo pesado va a colas para no bloquear la pantalla."],
    "partes":[["Entrada","Un lector por banco, con su formato"],["Revisión","Duplicados, traspasos y dudas antes de confirmar"],["Motor","Movimientos, deudas y previsión"]],
    "hecho":["Importación por etapas","Deudas y previsión","Registro de auditoría consultable","API con claves de idempotencia"],
    "curso":[],"pendiente":[],
-   "reto":"Distinguir «no lo sé» de «cero». Parece filosofía hasta que un préstamo sin tipo de interés sale gratis en el informe.",
+   "reto":"Distinguir «no lo sé» de «cero». Un préstamo sin tipo de interés registrado no puede aparecer como gratuito.",
    "decisiones":["importar-una-vez","no-saber-no-es-cero"]}},
  {"id":"archivo-mensajes","titulo":"Archivo de mensajes","estado":"En uso","areas":["Backend","IA"],"destacado":true,
-  "resumen":"Guarda y busca mis conversaciones. Es de solo lectura: no puede escribir a nadie, y menos a las tres de la mañana.",
+  "resumen":"Guarda y busca mis conversaciones. Es de solo lectura: no puede escribir a nadie.",
   "stack":["Go","PostgreSQL","MCP","Docker"],
   "caso":{
    "problema":"Quería buscar en mis propias conversaciones sin que el programa pudiera enviar, borrar ni marcar nada como leído.",
@@ -39,9 +39,9 @@
  {"id":"inmobiliaria","titulo":"Plataforma inmobiliaria","estado":"En uso","areas":["Full stack"],"resumen":"Web pública, panel por roles, portal de cliente y firma electrónica.","stack":["Symfony 7","MySQL 8","Redis","Twig"]},
  {"id":"eventos","titulo":"Gestión de eventos musicales","estado":"En uso","areas":["Full stack"],"resumen":"Asigna músicos a eventos sin solapes. También lleva transporte y pagos.","stack":["Laravel 13","Livewire","MySQL 8"]},
  {"id":"tienda-3d","titulo":"Taller de impresión 3D","estado":"En desarrollo","areas":["Full stack"],"resumen":"Costes, inventario, pedidos y producción.","stack":["Laravel","Pest","Playwright"]},
- {"id":"servicios-go","titulo":"Servicios comunes en Go","estado":"En desarrollo","areas":["Backend","Arquitectura"],"resumen":"Acceso, ficheros, avisos y auditoría para mis aplicaciones. Así no los programo cinco veces.","stack":["Go","OIDC","MySQL","OpenAPI"]},
+ {"id":"servicios-go","titulo":"Servicios comunes en Go","estado":"En desarrollo","areas":["Backend","Arquitectura"],"resumen":"Acceso, ficheros, avisos y auditoría para mis aplicaciones. Se programan una vez y los usan todas.","stack":["Go","OIDC","MySQL","OpenAPI"]},
  {"id":"invitados","titulo":"Gestión de invitados","estado":"En uso","areas":["Full stack"],"resumen":"Confirmaciones con enlace firmado, mesas, menús, alergias y autobús.","stack":["Symfony","PHP 8"]},
- {"id":"series","titulo":"Red social de series","estado":"En desarrollo","areas":["Full stack"],"resumen":"Cerrada, para amigos: seguimiento, calendario y comentarios. Los spoilers son cosa de cada uno.","stack":["Laravel 13","MySQL"]},
+ {"id":"series","titulo":"Red social de series","estado":"En desarrollo","areas":["Full stack"],"resumen":"Cerrada, para amigos: seguimiento, calendario y comentarios.","stack":["Laravel 13","MySQL"]},
  {"id":"matriculas","titulo":"Lector de matrículas","estado":"Herramienta","areas":["IA"],"resumen":"Lee matrículas en lotes de PDF escaneados y renombra cada fichero.","stack":["Python","OCR"]},
  {"id":"entorno-ia","titulo":"Entorno de trabajo con IA","estado":"En uso","areas":["IA","DevOps"],"resumen":"Mi configuración de Claude Code, versionada: skills, permisos, controles y medidas de uso.","stack":["PowerShell","Python","MCP"]}
 ]

@@ -12,7 +12,7 @@ body{color:var(--tinta);background:var(--fondo);font:17px/1.65 Verdana,"DejaVu S
 a{color:var(--acento);text-underline-offset:4px}
 :focus-visible{outline:4px solid var(--acento);outline-offset:4px}
 ul,ol{list-style:none;padding:0}
-h2,h3,.lema,nav,.pila,.estado,.fichas,.boton,.filtros,.capas b,dt,.titulo p,footer{font-family:"Cascadia Mono",ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+h2,h3,h4,.cuando,.lema,nav,.pila,.estado,.fichas,.boton,.filtros,.capas b,dt,.titulo p,footer{font-family:"Cascadia Mono",ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
 .solo-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .saltar{position:absolute;left:12px;top:-80px;z-index:3;padding:12px;background:var(--acento);color:var(--sobre-acento)}.saltar:focus{top:12px}
 .rotulo{display:block;width:calc(var(--w)*var(--px));height:auto;max-width:100%}
@@ -38,8 +38,9 @@ main{max-width:1000px;margin:auto;padding:0 20px 80px}
 main>h1,main>.migas{margin-top:56px}.migas+h1{margin-top:12px}
 main>h1{margin-bottom:24px}h1 .rotulo{--px:6px}
 section,.decision{margin-top:72px}
-h2{margin-bottom:20px;font-size:24px;line-height:1.3}
-h3{font-size:18px;line-height:1.4}
+h2{margin-bottom:20px;font-size:28px;line-height:1.3}
+h3{font-size:20px;line-height:1.4}
+h4{font-size:17px;line-height:1.4}
 p,dd{max-width:66ch}
 ol+.acciones{margin-top:28px}
 section>p+p,section>ol+p,section>ul+p{margin-top:16px}
@@ -47,7 +48,7 @@ section>p+p,section>ol+p,section>ul+p{margin-top:16px}
 .nota{padding-left:16px;border-left:4px solid var(--acento);color:var(--suave)}
 
 /* Esquina de píxel: cuatro sombras rectas dejan el pico vacío */
-.panel,.boton,.fichas li,.filtros button,.capas li,.retrato,.bicho{box-shadow:0 -4px 0 var(--borde),0 4px 0 var(--borde),-4px 0 0 var(--borde),4px 0 0 var(--borde)}
+.panel,.boton,.filtros button,.capas li,.retrato,.bicho,.redes a{box-shadow:0 -4px 0 var(--borde),0 4px 0 var(--borde),-4px 0 0 var(--borde),4px 0 0 var(--borde)}
 .panel{background:var(--panel)}
 .presentacion{position:relative;display:flex;gap:32px;align-items:center;margin:-40px 4px 0;padding:28px}
 .presentacion p+p{margin-top:14px}
@@ -69,12 +70,11 @@ section>p+p,section>ol+p,section>ul+p{margin-top:16px}
 .filtros button{min-height:44px;padding:0 14px;border:0;font:inherit;font-size:16px;color:var(--tinta);background:var(--panel);cursor:pointer}
 .filtros button[aria-pressed=true]{background:var(--acento);color:var(--sobre-acento)}
 
-.fichas{display:flex;flex-wrap:wrap;gap:16px;padding:4px}
-.fichas li{padding:4px 12px;font-size:15px;background:var(--panel)}
+.fichas{display:flex;flex-wrap:wrap;gap:8px}
+.fichas li{padding:3px 10px;font-size:15px;background:var(--panel);border:2px solid var(--linea)}
 main>.fichas{margin-top:20px}
-.inventario{display:grid;gap:32px}
-.inventario>div{display:grid;grid-template-columns:240px 1fr;grid-template-rows:auto 1fr;gap:2px 32px}
-.inventario p{font-size:15px;color:var(--suave)}.inventario ul{grid-column:2;grid-row:1/3;align-content:start}
+.tecnologias>div{display:grid;grid-template-columns:240px minmax(0,1fr);gap:8px 40px;padding:16px 0;border-top:2px solid var(--linea)}
+.tecnologias dt{padding-top:4px}.tecnologias dd{max-width:none}
 .reglas,.columnas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}.reglas b{display:block}
 .puntos li{position:relative;max-width:66ch;padding-left:24px}.puntos li+li{margin-top:10px}
 .puntos li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--acento)}
@@ -82,7 +82,14 @@ main>.fichas{margin-top:20px}
 
 .marcador{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 40px}
 .marcador b{display:block;margin-bottom:6px;font:700 26px/1.3 "Cascadia Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--acento)}
-.puesto+.puesto{margin-top:36px}.puesto ul{margin-top:12px}.solo-papel{display:none}
+.puesto{display:grid;grid-template-columns:240px minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:2px solid var(--linea)}
+.cuando{font-size:15px;color:var(--suave)}.cuando b{font-size:16px;color:var(--tinta)}
+.puesto h3{margin-bottom:8px}.puesto .puntos{margin-top:14px}.puesto .pila{margin-top:14px}.encargo{margin-top:28px}.encargo .pila{margin-top:2px}
+.mas{padding-top:12px}
+.redes{display:grid;gap:20px;max-width:560px;padding:4px}
+.redes a{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;background:var(--panel);text-decoration:none}.redes a:hover b{text-decoration:underline;text-decoration-thickness:3px}
+.redes span{color:var(--suave)}
+.solo-papel{display:none}
 .petalo{position:fixed;top:-20px;z-index:2;width:12px;height:8px;background:#ff8fb8;pointer-events:none}
 
 .capas{max-width:720px;padding:4px}
@@ -95,37 +102,38 @@ dt{font-weight:700}
 .elegida{padding-left:16px;border-left:4px solid var(--acento)}
 .indice a{display:inline-block;padding:8px 0}
 
-.equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px 32px;padding:4px}
-figure{display:flex;align-items:center;gap:22px}figcaption b{display:block}
-.bicho{flex:none;width:128px;height:128px;background:var(--marco) 0 0/256px 128px no-repeat;image-rendering:pixelated}
-.mei{background-image:url(img/mei.png);animation:parpadea-gato 3.7s steps(1) infinite}
+.bicho{display:block;margin:4px 4px 32px;width:128px;height:128px;background:var(--marco) 0 0/256px 128px no-repeat;image-rendering:pixelated}
 .taro{background-image:url(img/taro.png);animation:parpadea-gato 5.3s steps(1) infinite}
 @keyframes parpadea-gato{0%{background-position:0 0}94%{background-position:-128px 0}}
 
-footer{padding:48px 20px;text-align:center;background:#1c1740;color:#fdeef2}
-footer p{margin:auto}footer .visitas{margin-top:16px;font-size:15px}footer a{display:inline-block;margin:8px 12px;padding:10px;color:#ff9db8}
+footer{padding:56px max(20px,calc(50vw - 480px)) 32px;background:#1c1740;color:#fdeef2;font-size:16px}
+.pie{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:32px 40px}
+.firma{font-size:20px;font-weight:700}.firma+p{margin-top:6px;max-width:28ch;color:#cdbbe8}
+.rotulo-pie{margin-bottom:6px;font-size:15px;color:#cdbbe8}
+footer a{display:inline-block;padding:7px 0;color:#fdeef2;text-decoration-color:#ff9db8}footer a:hover{text-decoration-thickness:3px}
+.visitas{max-width:none;margin-top:40px;padding-top:20px;border-top:2px solid #4b3d80;font-size:14px;color:#cdbbe8}
 
 @media(max-width:700px){
 :root{--px:3px}h1 .rotulo{--px:4px}
 .titulo{top:27%}.titulo p{margin-top:10px}
-nav[aria-label=Principal] ul{gap:0 12px}nav[aria-label=Principal]{font-size:14px}
+nav[aria-label=Principal] ul{display:grid;grid-template-columns:1fr 1fr;width:100%}nav[aria-label=Principal]{font-size:15px}
 .presentacion{flex-direction:column;align-items:flex-start;padding:24px 20px}
 .retrato{width:200px;height:200px;background-size:400px 200px;animation-name:parpadea-movil}
-.proyectos>li,.inventario>div,.decision dl,.cuidados{grid-template-columns:minmax(0,1fr)}
-.inventario ul{grid-column:1;grid-row:auto;margin-top:10px}
+.proyectos>li,.puesto,.tecnologias>div,.decision dl,.cuidados{grid-template-columns:minmax(0,1fr)}
+.pie{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pie>div{grid-column:1/-1}.tecnologias dd{margin-bottom:0}
 .decision dl,.cuidados{gap:4px}dd{margin-bottom:16px}
 section,.decision{margin-top:56px}
 }
 @keyframes parpadea-movil{0%{background-position:0 0}96%{background-position:-200px 0}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}.cielo::after{opacity:0}html{scroll-behavior:auto}}
-@media(forced-colors:active){.panel,.boton,.fichas li,.filtros button,.capas li{border:2px solid}}
+@media(forced-colors:active){.panel,.boton,.filtros button,.capas li,.redes a{border:2px solid}}
 @media print{
 @page{margin:14mm 16mm}
 :root{--fondo:#fff;--panel:#fff;--tinta:#111;--suave:#444;--acento:#8f1530;--borde:#111}
-body{font-size:10pt;line-height:1.42}nav[aria-label],footer,.acciones,.saltar,h1 .rotulo{display:none}
+body{font-size:9pt;line-height:1.36}nav[aria-label],footer,.acciones,.saltar,h1 .rotulo{display:none}
 main{max-width:none;padding:0}main>h1{margin:0}
-.solo-papel{display:block;margin-bottom:8pt}.solo-papel b{display:block;font-size:18pt}.intro{font-size:10pt;margin-bottom:0}
-section{margin-top:14pt}h2{margin-bottom:6pt;font-size:13pt;break-after:avoid}h3{font-size:11pt;break-after:avoid}
-p,dd,.puntos li{max-width:none}.pila{margin:0;font-size:9pt}.puesto{break-inside:avoid}.puesto+.puesto{margin-top:9pt}.puesto ul{margin-top:3pt}.puntos li+li{margin-top:2pt}
+.solo-papel{display:block;margin-bottom:8pt}.solo-papel b{display:block;font-size:18pt}.intro{font-size:9.5pt;margin-bottom:0}
+section{margin-top:9pt}h2{margin-bottom:3pt;font-size:13pt;break-after:avoid}h3{font-size:11pt;break-after:avoid}
+p,dd,.puntos li{max-width:none}.pila{margin:0;font-size:9pt}.puesto{display:block;padding:6pt 0;border:0}.puesto h3{margin:0}.encargo{margin-top:7pt;break-inside:avoid}h4{font-size:10pt;break-after:avoid}.cuando{font-size:9pt;break-after:avoid}.cuando b{font-size:10pt}.cuando br{display:none}.cuando b::after,.cuando span::before{content:". "}.puesto .puntos{margin-top:3pt}.puesto .pila{margin-top:2pt}.tecnologias>div{padding:3pt 0;border:0;grid-template-columns:110pt 1fr}.fichas{gap:2pt 6pt}.fichas li{padding:0;border:0;font-size:9pt}.puesto ul{margin-top:3pt}.puntos li+li{margin-top:2pt}
 .puntos li{padding-left:12pt}.puntos li::before{width:4pt;height:4pt;print-color-adjust:exact}
 }

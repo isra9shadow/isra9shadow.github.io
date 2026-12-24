@@ -1,36 +1,204 @@
 {
- "resumen":"Desarrollador full stack con foco en backend. Trabajo con PHP (Symfony y Laravel) y Java (Spring Boot), y también en React y TypeScript. Vengo de soporte, redes y sistemas, así que me ocupo del recorrido entero: hablar con el cliente, programar, probar, desplegar y mantener.",
- "marcador":[
-  ["4-5 min → 20 s","Consultas estadísticas con volumen real. Lo que más ayudó fue cambiar el modelo; después, los índices.","BETANDEAL"],
-  ["8 h → 1 h al día","Recogida automática desde más de 40 conexiones, unos 35.000 registros diarios que antes cargaban a mano varias personas.","BETANDEAL"],
-  ["110 s → 50 s","Una suite de pruebas sobre MySQL real, dentro de la integración continua.","Extranet"],
-  ["+28 % de peticiones","Dos configuraciones gastaban CPU de más. Las encontré con pruebas de carga en local.","Extranet"]
+ "resumen": "Desarrollador full stack con más peso en backend. Trabajo con PHP (Symfony y Laravel), Java (Spring Boot), React y TypeScript. Me ocupo del recorrido entero: aclarar los requisitos con el cliente, diseñar, programar, probar, desplegar y mantener.",
+ "marcador": [
+  [
+   "4-5 min → 20 s",
+   "Consultas estadísticas con volumen real. Lo que más ayudó fue cambiar el modelo de datos; después, los índices.",
+   "Betandeal"
+  ],
+  [
+   "8 h → 1 h al día",
+   "Recogida automática desde más de 40 conexiones. Antes, varias personas cargaban esos datos a mano.",
+   "Betandeal"
+  ],
+  [
+   "110 s → 50 s",
+   "Suite de pruebas sobre MySQL real, dentro de la integración continua.",
+   "Extranet"
+  ],
+  [
+   "+28 % de peticiones",
+   "Peticiones por segundo en pruebas de carga en local, tras corregir dos configuraciones que gastaban CPU de más.",
+   "Extranet"
+  ]
  ],
- "experiencia":[
-  {"puesto":"Desarrollador full stack","empresa":"Soluciones Informáticas Extranet","fechas":"Junio de 2025 - actualidad","puntos":[
-   "Cuatro proyectos de clientes, varios a la vez y por sprints. Aclaro requisitos con cada cliente, estimo y reviso código.",
-   "Plataforma SaaS multi-tenant (PHP 8.4, Laravel): subida de Laravel 9 a 13 en tres pasos, API REST con OpenAPI e integraciones con OAuth 2.0.",
-   "Integración continua en Bitbucket Pipelines, con las pruebas sobre MySQL real: de 110 a 50 segundos.",
-   "Plataforma de evaluación (Java 17, Spring Boot, Google Cloud): pruebas de carga con k6, preparación para dos instancias y migraciones que corrigieron 2.401 valores con copia previa.",
-   "Plataforma de formación (Symfony 7.4, React 19, TypeScript): backend desde cero, monolito modular con arquitectura hexagonal, JWT y permisos por roles."]},
-  {"puesto":"Desarrollador PHP","empresa":"BETANDEAL","fechas":"Agosto de 2023 - mayo de 2025","puntos":[
-   "Desarrollador principal de la recogida automática de datos desde más de 40 plataformas, unos 35.000 registros al día (Symfony, Doctrine, Messenger).",
-   "Planificador de tareas, bloqueo de ejecuciones dobles, rescate de trabajos atascados y deduplicación.",
-   "Consultas estadísticas de 4-5 minutos a menos de 20 segundos con volumen real."]},
-  {"puesto":"Desarrollador PHP","empresa":"Psiconnea","fechas":"Marzo - julio de 2023","puntos":[
-   "Aplicaciones heredadas rehechas en Symfony y Laravel.",
-   "Entornos en AWS (EC2, RDS, S3) y correcciones para la certificación ENS de nivel Alto, junto a una empresa externa."]},
-  {"puesto":"Programador PHP","empresa":"BiblioEteca","fechas":"Agosto de 2022 - marzo de 2023","puntos":[
-   "Migración por fases a Symfony en un equipo de tres. Recogía las mejoras con el cliente y repartía las tareas. Ese cliente me contrató después."]},
-  {"puesto":"Técnico de soporte IT","empresa":"ICODE, Wifi4casino y Density Networks","fechas":"Noviembre de 2021 - agosto de 2022","puntos":[
-   "Portales de acceso WiFi en PHP, en Docker dentro de los propios routers.",
-   "Redes para eventos (Mikrotik, UniFi, Cambium), VPN y monitorización con Zabbix. Priorizaba las incidencias del equipo."]},
-  {"puesto":"Soporte y sistemas","empresa":"Eikondata, pymes y particulares","fechas":"2014 - 2022","puntos":[
-   "Active Directory, bases de datos SQL, redes, servidores y TPV. Aquí aprendí qué pasa cuando un programa no se explica."]}
+ "experiencia": [
+  {
+   "puesto": "Desarrollador full stack",
+   "empresa": "Soluciones Informáticas Extranet",
+   "fechas": "Jun 2025 - actualidad",
+   "lugar": "Remoto",
+   "destacado": true,
+   "resumen": "Consultora de software. Trabajo en cuatro proyectos de clientes, varios a la vez y por sprints. Aclaro los requisitos con cada cliente, estimo las tareas y reviso código antes de que llegue a producción.",
+   "logros": [
+    "Backend de una plataforma de formación desde cero: Symfony 7.4, arquitectura hexagonal y permisos por roles.",
+    "Laravel de la versión 9 a la 13 en una plataforma SaaS multi-tenant, en tres pasos.",
+    "Una aplicación Spring Boot preparada para funcionar en dos instancias."
+   ],
+   "stack": [
+    "PHP 8",
+    "Symfony",
+    "Laravel",
+    "Java 17",
+    "Spring Boot",
+    "React",
+    "TypeScript",
+    "MySQL 8",
+    "Docker"
+   ],
+   "proyectos": [
+    {
+     "titulo": "Plataforma SaaS de datos multi-tenant",
+     "stack": [
+      "PHP 8.4",
+      "Laravel",
+      "MySQL 8",
+      "Blade",
+      "JavaScript",
+      "Docker"
+     ],
+     "puntos": [
+      "Subida de Laravel 9 a 13 en tres pasos y actualización de las dependencias con vulnerabilidades conocidas.",
+      "API REST con claves de acceso y contrato OpenAPI, e integración con Google Places y YouTube Data (OAuth 2.0).",
+      "Relaciones entre tablas de clientes que no tenían claves foráneas.",
+      "Integración continua en Bitbucket Pipelines, con imagen Docker y pruebas sobre MySQL real: de 110 a 50 segundos. El código nuevo cumple PHPStan nivel 10; el heredado, todavía no.",
+      "Pantallas a partir de Figma y corrección de problemas de uso en formularios y avisos de error."
+     ]
+    },
+    {
+     "titulo": "Plataforma web de evaluación y acreditación",
+     "stack": [
+      "Java 17",
+      "Spring Boot",
+      "Thymeleaf",
+      "MySQL",
+      "Google Cloud"
+     ],
+     "puntos": [
+      "Pruebas de carga con k6 en local. Al corregir dos configuraciones, una en la caché y otra en las sentencias SQL, dio un 28 % más de peticiones por segundo.",
+      "Preparación para dos instancias: sesiones HTTP en MySQL y un bloqueo para que las 9 tareas de Spring Batch no se ejecuten dos veces.",
+      "Migraciones que corrigieron 2.401 valores históricos y guardan copia de lo que cambian.",
+      "El build falla si una clase crítica baja del 90 % de cobertura.",
+      "Mejora de los Core Web Vitals y la accesibilidad de la web pública."
+     ]
+    },
+    {
+     "titulo": "Plataforma de gestión de formación",
+     "stack": [
+      "PHP 8.5",
+      "Symfony 7.4",
+      "React 19",
+      "TypeScript",
+      "MySQL 8.4"
+     ],
+     "puntos": [
+      "Diseño y construcción del backend desde cero: monolito modular con arquitectura hexagonal. Deptrac vigila las reglas entre capas y las decisiones quedan escritas en ADR.",
+      "Repaso con el cliente de los casos del día a día: faltas, firmas y avisos.",
+      "Acceso con JWT y refresh token rotativo, y permisos por roles.",
+      "Partes del front en React 19 y TypeScript, con pruebas en Vitest."
+     ]
+    }
+   ]
+  },
+  {
+   "puesto": "Desarrollador PHP",
+   "empresa": "Betandeal",
+   "fechas": "Ago 2023 - may 2025",
+   "lugar": "Madrid, híbrido",
+   "destacado": true,
+   "resumen": "Desarrollador principal de la recogida automática de datos desde más de 40 conexiones con plataformas de afiliación: unos 35.000 registros al día.",
+   "logros": [
+    "De unas 8 horas diarias de carga manual entre varias personas a 1 hora de revisión.",
+    "Consultas estadísticas de 4-5 minutos a menos de 20 segundos, con volumen real."
+   ],
+   "stack": [
+    "Symfony 5.4",
+    "Doctrine ORM",
+    "MySQL",
+    "Messenger",
+    "Guzzle",
+    "Twig",
+    "Docker"
+   ],
+   "puntos": [
+    "Planificador de tareas, bloqueo de ejecuciones dobles, rescate de trabajos atascados y deduplicación.",
+    "Mapeo de campos con fórmulas, gestión de discrepancias y pantalla de incidencias, de back a front.",
+    "Optimización de consultas: primero el modelo de datos, después los índices y el orden de los joins."
+   ]
+  },
+  {
+   "puesto": "Desarrollador PHP",
+   "empresa": "Psiconnea",
+   "fechas": "Mar 2023 - jul 2023",
+   "lugar": "Madrid, híbrido",
+   "destacado": true,
+   "resumen": "Rehíce aplicaciones heredadas en Symfony y Laravel, y configuré sus entornos en AWS (EC2, RDS, S3) y Docker.",
+   "stack": [
+    "Symfony",
+    "Laravel",
+    "AWS",
+    "Docker"
+   ],
+   "puntos": [
+    "Correcciones para la certificación ENS de nivel Alto, junto a una empresa externa."
+   ]
+  },
+  {
+   "puesto": "Programador PHP",
+   "empresa": "BiblioEteca Technologies",
+   "fechas": "Ago 2022 - mar 2023",
+   "lugar": "Alcorcón (Madrid)",
+   "destacado": true,
+   "resumen": "Migración por fases a Symfony de la aplicación de un cliente, en un equipo de tres desarrolladores.",
+   "stack": [
+    "PHP",
+    "Symfony"
+   ],
+   "puntos": [
+    "Recogía las mejoras con el cliente, proponía cómo hacerlas y repartía las tareas. Ese cliente me contrató después."
+   ]
+  },
+  {
+   "puesto": "Técnico de soporte IT",
+   "empresa": "ICODE",
+   "fechas": "Nov 2021 - ago 2022",
+   "lugar": "San Sebastián de los Reyes (Madrid)",
+   "resumen": "Desarrollo en PHP, redes y soporte. Desde abril de 2022 llevé también las prioridades del equipo.",
+   "stack": [
+    "PHP",
+    "Docker",
+    "Mikrotik",
+    "UniFi",
+    "Zabbix"
+   ],
+   "puntos": [
+    "Portales de acceso WiFi en PHP, en Docker dentro de los propios routers.",
+    "Redes para eventos, VPN, monitorización e incidencias en Jira."
+   ]
+  },
+  {
+   "puesto": "Soporte y sistemas",
+   "empresa": "Eikondata, pymes y particulares",
+   "fechas": "2014 - 2022",
+   "lugar": "",
+   "resumen": "Soporte de primer nivel, servidores, Active Directory, bases de datos SQL, redes y TPV. Tratar a diario con quien usa los programas es la base de cómo trabajo hoy.",
+   "stack": [],
+   "puntos": []
+  }
  ],
- "formacion":[
-  ["Técnico Superior en Desarrollo de Aplicaciones Web (DAW)","CIFP Virgen de Gracia, 2019 - 2021"],
-  ["Grado en Ingeniería Informática (dos cursos, sin finalizar)","Universidad de Castilla-La Mancha, 2016 - 2018"],
-  ["Técnico Superior en Administración de Sistemas Informáticos en Red (ASIR)","IES Julián Zarco, 2012 - 2014"]
- ]
+ "formacion": [
+  [
+   "Técnico Superior en Desarrollo de Aplicaciones Web (DAW)",
+   "CIFP Virgen de Gracia, 2019 - 2021"
+  ],
+  [
+   "Grado en Ingeniería Informática (dos cursos, sin finalizar)",
+   "Universidad de Castilla-La Mancha, 2016 - 2018"
+  ],
+  [
+   "Técnico Superior en Administración de Sistemas Informáticos en Red (ASIR)",
+   "IES Julián Zarco, 2012 - 2014"
+  ]
+ ],
+ "idiomas": "Español nativo. Inglés B1 (Cambridge), con lectura técnica fluida."
 }

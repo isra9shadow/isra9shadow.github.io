@@ -13,7 +13,8 @@ CV = json.loads((RAIZ / "contenido/cv.json").read_text(encoding="utf8"))
 LABORATORIO = json.loads((RAIZ / "contenido/laboratorio.json").read_text(encoding="utf8"))
 POR_ID = {p["id"]: p for p in PROYECTOS}
 FUENTE = ImageFont.load_default_imagefont()
-MENU = [("proyectos.html", "Proyectos"), ("infraestructura.html", "Infraestructura"), ("decisiones.html", "Decisiones"), ("cv.html", "CV")]
+REDES = [("LinkedIn", LINKEDIN, "Perfil profesional"), ("GitHub", GITHUB, "Código público"), ("Instagram", "https://www.instagram.com/isra9shadow/", "Personal"), ("X", "https://x.com/isra9shadow", "Personal"), ("Facebook", "https://www.facebook.com/israel.pulpon", "Personal")]
+MENU = [("cv.html", "Experiencia"), ("proyectos.html", "Proyectos"), ("infraestructura.html", "Infraestructura"), ("decisiones.html", "Decisiones")]
 SALUDO = r"""<!--
    /\_/\    Hola, tú que miras el código fuente. Me caes bien.
   ( o.o )   Esta es Mei. Está revisando tu indentación.
@@ -50,6 +51,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, cabecera="", datos=None, indexar=T
     raiz = "../" * ruta.count("/")
     canonica = URL + ("" if ruta == "index.html" else ruta)
     menu = "".join(f'<li><a href="{raiz}{h}"{" aria-current=page" if h == ruta else ""}>{t}</a></li>' for h, t in MENU)
+    pie = "".join(f'<li><a href="{raiz}{h}">{t}</a></li>' for h, t in MENU + [("laboratorio.html", "Laboratorio")])
     ld = f'<script type="application/ld+json">{json.dumps(datos, ensure_ascii=False)}</script>\n' if datos else ""
     robots = '<meta name="robots" content="noindex">\n' if not indexar else f'<link rel="canonical" href="{canonica}">\n'
     base = '<base href="/">\n' if ruta == "404.html" else ""
@@ -83,7 +85,10 @@ def pagina(ruta, titulo, descripcion, cuerpo, cabecera="", datos=None, indexar=T
 {cabecera}<main id="contenido">
 {cuerpo}
 </main>
-<footer><p>¿Buscas a alguien para tu equipo?</p><p><a href="{LINKEDIN}">Escríbeme por LinkedIn</a><a href="{raiz}cv.html">CV</a><a href="{GITHUB}">GitHub</a></p><p class="visitas">Cuento visitas con Cloudflare Web Analytics, sin cookies.</p></footer>
+<footer><div class="pie"><div><p class="firma">Israel Molina Pulpón</p><p>Desarrollador full stack con foco en backend</p></div>
+<nav aria-label="Páginas"><p class="rotulo-pie">Páginas</p><ul>{pie}</ul></nav>
+<nav aria-label="Contacto"><p class="rotulo-pie">Contacto</p><ul><li><a href="{LINKEDIN}">LinkedIn</a></li><li><a href="{GITHUB}">GitHub</a></li><li><a href="{raiz}israel-molina-cv.pdf">CV en PDF</a></li><li><a href="{raiz}enlaces.html">Todas mis redes</a></li></ul></nav></div>
+<p class="visitas">Visitas medidas con Cloudflare Web Analytics, sin cookies.</p></footer>
 <script src="{raiz}sitio.js" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token":"6493ed456b2c41afafa61d6bca53f22e"}}'></script>
 </body>
@@ -102,16 +107,46 @@ def capas(partes):
     return '<ol class="capas">' + "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in partes) + "</ol>"
 
 
+def puesto(x, entero=True):
+    """Un puesto de la experiencia. En la portada va resumido; en su página, con proyectos y tareas."""
+    lugar = f'<br><span>{e(x["lugar"])}</span>' if x["lugar"] else ""
+    detalle = lista(x["logros"], "puntos") if not entero and x.get("logros") else ""
+    if entero:
+        detalle = lista(x["puntos"], "puntos") if x.get("puntos") else ""
+        detalle += "".join(f'<div class="encargo"><h4>{e(y["titulo"])}</h4><p class="pila">{e(", ".join(y["stack"]))}</p>{lista(y["puntos"], "puntos")}</div>' for y in x.get("proyectos", []))
+    pila = f'<p class="pila"><span class="solo-voz">Tecnologías: </span>{e(", ".join(x["stack"]))}</p>' if x["stack"] and not (entero and "proyectos" in x) else ""
+    return f'<article class="puesto"><p class="cuando"><b>{e(x["empresa"])}</b><br>{e(x["fechas"])}{lugar}</p><div><h3>{e(x["puesto"])}</h3><p>{e(x["resumen"])}</p>{detalle}{pila}</div></article>'
+
+
+TECNOLOGIAS = [
+    ("Backend", ["PHP 8", "Symfony", "Laravel", "Java 17", "Spring Boot", "Doctrine", "API REST", "OpenAPI", "JWT", "OAuth 2.0"]),
+    ("Frontend", ["React", "TypeScript", "JavaScript", "Tailwind CSS", "Twig", "Blade", "Thymeleaf"]),
+    ("Datos", ["MySQL", "MariaDB", "Modelado", "Índices y consultas", "Migraciones"]),
+    ("Calidad", ["PHPUnit", "JUnit 5", "Vitest", "PHPStan", "Deptrac", "JaCoCo", "k6"]),
+    ("Despliegue", ["Docker", "Linux", "Bitbucket Pipelines", "AWS", "Google Cloud"]),
+    ("En proyectos propios", ["PostgreSQL", "Redis", "Jenkins", "SonarQube", "Traefik", "Prometheus", "Go", "Python", "MCP"])]
+
+
+def tecnologias():
+    return '<dl class="tecnologias">' + "".join(f"<div><dt>{a}</dt><dd>{lista(b)}</dd></div>" for a, b in TECNOLOGIAS) + "</dl>"
+
+
 def curriculum():
-    puestos = "".join(f'<article class="puesto"><h3>{e(x["puesto"])}</h3><p class="pila">{e(x["empresa"])}. {e(x["fechas"])}</p>{lista(x["puntos"], "puntos")}</article>' for x in CV["experiencia"])
     estudios = "".join(f"<li><b>{e(a)}</b><br>{e(b)}</li>" for a, b in CV["formacion"])
-    pagina("cv.html", "CV de Israel Molina Pulpón, desarrollador full stack", "Currículum de Israel Molina: experiencia con Symfony, Laravel, Spring Boot y React, resultados medidos y formación.", f"""<h1>{rotulo("Currículum")}</h1>
+    pagina("cv.html", "Experiencia de Israel Molina Pulpón, desarrollador full stack", "Experiencia de Israel Molina con Symfony, Laravel, Spring Boot y React: empresas, proyectos, resultados medidos y formación.", f"""<h1>{rotulo("Experiencia")}</h1>
 <p class="solo-papel"><b>Israel Molina Pulpón</b> Desarrollador full stack con foco en backend. linkedin.com/in/israelmp92 y {URL[8:-1]}</p>
 <p class="intro">{e(CV["resumen"])}</p>
-<p class="acciones"><a class="boton" href="israel-molina-cv.pdf" download>Descargar en PDF</a><a class="boton claro" href="{LINKEDIN}">Hablar conmigo</a></p>
-<section><h2>Experiencia</h2>{puestos}</section>
-<section><h2>Formación</h2><ul class="puntos">{estudios}</ul></section>
-<section><h2>Con qué trabajo</h2><p><b>A diario:</b> PHP, Symfony, Laravel, Java, Spring Boot, MySQL, React, TypeScript y Docker.</p><p><b>En proyectos propios:</b> PostgreSQL, Redis, Go, Python, Jenkins, SonarQube, Traefik y Prometheus.</p></section>""")
+<p class="acciones"><a class="boton" href="israel-molina-cv.pdf" download>Descargar CV en PDF</a><a class="boton claro" href="{LINKEDIN}">Contactar por LinkedIn</a></p>
+<section><h2>Trayectoria</h2>{"".join(puesto(x) for x in CV["experiencia"])}</section>
+<section><h2>Tecnologías</h2>{tecnologias()}</section>
+<section class="columnas"><div><h2>Formación</h2><ul class="puntos">{estudios}</ul></div><div><h2>Idiomas</h2><p>{e(CV["idiomas"])}</p></div></section>""")
+
+
+def enlaces():
+    filas = "".join(f'<li><a href="{h}" rel="me"><b>{n}</b><span>{q}</span></a></li>' for n, h, q in REDES)
+    pagina("enlaces.html", "Redes y enlaces de Israel Molina", "Los perfiles de Israel Molina en un solo sitio: LinkedIn, GitHub, Instagram, X y Facebook.", f"""<h1>{rotulo("Mis redes")}</h1>
+<p class="intro">Para temas de trabajo, mejor por LinkedIn.</p>
+<ul class="redes">{filas}</ul>""")
 
 
 def trampa(puerta):
@@ -125,47 +160,34 @@ def trampa(puerta):
 def inicio():
     marcador = "".join(f"<li><b>{e(a)}</b><p>{e(b)}</p><p class=\"pila\">{e(c)}</p></li>" for a, b, c in CV["marcador"])
     destacados = "".join(fila(p) for p in PROYECTOS if p.get("destacado"))
-    bichos = "".join(f'<figure><span class="bicho {c}" role="img" aria-label="{a}"></span><figcaption><b>{n}</b>{t}</figcaption></figure>' for c, a, n, t in (
-        ("mei", "Mei, gata gris con un ojo azul y otro amarillo", "Mei", "Revisa el código sentándose encima."),
-        ("taro", "Taro, gato siamés de ojos azules", "Taro", "Seguridad física del servidor.")))
+    puestos = "".join(puesto(x, False) for x in CV["experiencia"] if x.get("destacado"))
     cuerpo = f"""<section class="presentacion panel"><span class="retrato" role="img" aria-label="Israel Molina en pixel art: pelo castaño, barba pelirroja y gafas negras"></span><div>
 <p class="lema">Diseño, construyo, despliego y mantengo aplicaciones completas.</p>
-<p>Trabajo con PHP (Symfony y Laravel), Java (Spring Boot), React y TypeScript. Las aplicaciones que hago para mí las pruebo, las publico y las cuido en mi propio servidor.</p>
-<p>Voy por el nivel 4: uno por año a jornada completa, desde 2022. Antes estuve en soporte y sistemas, donde aprendí que un programa puede hacer todo lo que se pidió y aun así estorbar.</p>
-<p class="acciones"><a class="boton" href="proyectos.html">Ver proyectos</a><a class="boton claro" href="{LINKEDIN}">Hablar conmigo</a></p></div></section>
+<p>Me dedico al desarrollo a jornada completa desde 2022, con PHP (Symfony y Laravel), Java (Spring Boot), React y TypeScript.</p>
+<p>Empecé en soporte y sistemas, tratando a diario con quien usaba las herramientas. Por eso, antes de programar, pregunto quién lo va a usar y cómo trabaja.</p>
+<p class="acciones"><a class="boton" href="cv.html">Ver experiencia</a><a class="boton claro" href="{LINKEDIN}">Contactar por LinkedIn</a></p></div></section>
 
-<section><h2>{rotulo("Misiones")}</h2>
-<p class="intro">Tres proyectos propios contados por dentro: qué problema había, qué decidí y qué falta.</p>
-<ul class="proyectos">{destacados}</ul>
-<p><a class="ir" href="proyectos.html">Ver los {len(PROYECTOS)} proyectos</a></p></section>
+<section><h2>Experiencia</h2>
+{puestos}
+<p class="mas"><a class="ir" href="cv.html">Ver la experiencia completa, proyecto a proyecto</a></p></section>
 
-<section><h2>{rotulo("Marcador")}</h2>
-<p class="intro">Resultados medidos en el trabajo, no en una presentación. El resto está en <a href="cv.html">mi CV</a>, y las pruebas de mis proyectos, en <a href="laboratorio.html">el laboratorio</a>.</p>
+<section><h2>Resultados medidos</h2>
 <ul class="marcador">{marcador}</ul></section>
 
-<section><h2>{rotulo("Inventario")}</h2>
-<div class="inventario">
-<div><h3>Backend</h3><p>lo que más uso</p>{lista(["PHP 8", "Symfony", "Laravel", "Java 17", "Spring Boot", "Doctrine", "API REST", "OpenAPI"])}</div>
-<div><h3>Frontend</h3><p>también, y sin llorar</p>{lista(["React", "TypeScript", "Tailwind CSS", "Twig", "Blade"])}</div>
-<div><h3>Datos</h3><p>PostgreSQL y Redis, en proyectos propios</p>{lista(["MySQL", "MariaDB", "PostgreSQL", "Redis"])}</div>
-<div><h3>Calidad</h3><p>para dormir bien</p>{lista(["PHPUnit", "JUnit 5", "Vitest", "PHPStan", "Deptrac", "SonarQube", "k6"])}</div>
-<div><h3>Operaciones</h3><p>y que no sea un viernes</p>{lista(["Docker", "Jenkins", "Bitbucket Pipelines", "Linux", "Traefik", "Prometheus"])}</div>
-<div><h3>En proyectos propios</h3><p>aprendiendo con uso real</p>{lista(["Go", "Python", "MCP", "Ollama"])}</div>
-</div></section>
+<section><h2>Tecnologías</h2>
+{tecnologias()}</section>
 
-<section><h2>{rotulo("Modo de juego")}</h2>
-<ul class="reglas"><li><b>Pregunto antes de programar.</b> Quién lo va a usar y cómo trabaja.</li><li><b>Entrego pronto y mejoro después.</b> Lo perfecto que no sale no le sirve a nadie.</li><li><b>Si alguien se atasca, lo miramos juntos.</b> En cooperativo se avanza más.</li><li><b>Apunto por qué decidí algo.</b> <a href="decisiones.html">Aquí hay {len(DECISIONES)} decisiones</a>, con lo que descarté.</li></ul></section>
+<section><h2>Proyectos propios</h2>
+<p class="intro">Fuera del trabajo desarrollo y mantengo mis propias aplicaciones. Estas tres están explicadas por dentro: el problema, las decisiones y lo que falta.</p>
+<ul class="proyectos">{destacados}</ul>
+<p class="mas"><a class="ir" href="proyectos.html">Ver los {len(PROYECTOS)} proyectos</a></p></section>
 
-<section><h2>{rotulo("Cooperativo con Claude")}</h2>
-<p class="intro">Uso Claude Code a diario. Escribe rápido; el criterio lo pongo yo.</p>
-<ul class="reglas"><li><b>Primero el plan.</b> En lo grande, no se escribe código hasta que lo apruebo.</li><li><b>Reglas por escrito.</b> Cada proyecto tiene sus normas, y valen para los dos.</li><li><b>Reviso antes de integrar.</b> Pruebas, análisis estático y revisión del cambio.</li><li><b>Los secretos no se comparten.</b> Lo delicado necesita mi permiso.</li></ul></section>
-
-<section><h2>{rotulo("Equipo de guardia")}</h2>
-<div class="equipo">{bichos}</div></section>"""
+<section><h2>Forma de trabajar</h2>
+<ul class="reglas"><li><b>Requisitos antes que código.</b> Aclaro con el cliente quién lo va a usar, para qué y qué casos hay.</li><li><b>Entregas pequeñas.</b> Prefiero poner pronto algo que funcione y mejorarlo con uso real.</li><li><b>Calidad comprobable.</b> Pruebas automáticas, análisis estático y revisión del cambio antes de integrarlo.</li><li><b>Decisiones por escrito.</b> Dejo anotado qué elegí, qué descarté y por qué. <a href="decisiones.html">Aquí hay {len(DECISIONES)} ejemplos</a>.</li><li><b>Trabajo en equipo.</b> Reviso código y, si alguien se atasca, lo miramos juntos.</li><li><b>IA con criterio.</b> Uso Claude Code a diario. Yo decido la solución, reviso lo crítico y lo compruebo con pruebas.</li></ul></section>"""
     cabecera = f'<header class="portada"><div class="cielo" role="img" aria-label="Lago japonés al anochecer en pixel art, con un torii, una pagoda, un cerezo y un monte nevado"></div><div class="titulo"><h1>{rotulo("Israel Molina")}</h1><p>Desarrollador full stack con foco en backend</p></div></header>\n'
     persona = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Israel Molina Pulpón", "alternateName": "isra9shadow", "jobTitle": "Desarrollador full stack",
                "url": URL, "image": URL + "img/compartir.png", "sameAs": [LINKEDIN, GITHUB], "knowsAbout": ["PHP", "Symfony", "Laravel", "Java", "Spring Boot", "React", "TypeScript", "Docker", "Integración continua"]}}
-    pagina("index.html", "Israel Molina Pulpón, desarrollador full stack y backend", "Desarrollador full stack con foco en backend: Symfony, Laravel, Spring Boot y React. Proyectos, infraestructura y decisiones técnicas explicadas.", cuerpo, cabecera, persona)
+    pagina("index.html", "Israel Molina Pulpón, desarrollador full stack y backend", "Desarrollador full stack con foco en backend: Symfony, Laravel, Spring Boot y React. Experiencia, resultados medidos, proyectos y decisiones técnicas.", cuerpo, cabecera, persona)
 
 
 def proyectos():
@@ -225,29 +247,29 @@ def laboratorio():
 
 
 def infraestructura():
-    pagina("infraestructura.html", "Infraestructura y servidor propio de Israel Molina", "Un servidor propio con Unraid y Docker: red, despliegue con Jenkins, control de calidad, copias comprobadas y monitorización.", f"""<h1>{rotulo("La base secreta")}</h1>
-<p class="intro">Un servidor en casa con usuarios de verdad: mi familia, que avisa antes que cualquier monitor. Lo administro entero, desde los discos hasta el despliegue.</p>
+    pagina("infraestructura.html", "Infraestructura y servidor propio de Israel Molina", "Un servidor propio con Unraid y Docker: red, despliegue con Jenkins, control de calidad, copias comprobadas y monitorización.", f"""<h1>{rotulo("Infraestructura")}</h1>
+<p class="intro">Un servidor propio, en uso diario. Lo administro entero, desde los discos hasta el despliegue.</p>
 <p class="nota">Aquí no hay direcciones, versiones ni accesos. Lo cuento por capas a propósito.</p>
-<section><h2>De la calle al disco</h2>{capas([("Entrada", "Un túnel cifrado. Lo privado pide identificarse antes de llegar a la aplicación."), ("Proxy", "Traefik reparte cada nombre a su aplicación."), ("Aplicaciones", "Un proyecto, un Docker Compose. Cada uno con su red y sus límites de memoria."), ("Datos", "MySQL, PostgreSQL y Redis compartidos, con una base de datos y un usuario por proyecto."), ("Almacenamiento", "Discos con paridad para lo grande y NVMe para lo rápido.")])}</section>
+<section><h2>Arquitectura por capas</h2>{capas([("Entrada", "Un túnel cifrado. Lo privado pide identificarse antes de llegar a la aplicación."), ("Proxy", "Traefik reparte cada nombre a su aplicación."), ("Aplicaciones", "Un proyecto, un Docker Compose. Cada uno con su red y sus límites de memoria."), ("Datos", "MySQL, PostgreSQL y Redis compartidos, con una base de datos y un usuario por proyecto."), ("Almacenamiento", "Discos con paridad para lo grande y NVMe para lo rápido.")])}</section>
 <section><h2>Del commit a producción</h2>{capas([("Subo el cambio", "Jenkins lo recoge."), ("Pruebas", "Con cobertura y resultados. Si no llegan, falla."), ("Análisis", "SonarQube, dependencias, secretos y configuración."), ("Despliegue", "Solo si todo lo anterior pasa."), ("Comprobación", "La aplicación tiene que responder antes de darla por buena.")])}
-<p>Lo del informe que falta tiene su historia: <a href="decisiones.html#control-sin-datos">un control sin datos también suspende</a>.</p></section>
+<p>Por qué un informe que falta detiene el despliegue: <a href="decisiones.html#control-sin-datos">un control sin datos también suspende</a>.</p></section>
 <section><h2>Qué cuido cada día</h2>
 <dl class="cuidados"><dt>Copias</dt><dd>Cifradas y con restic, varias veces al día, con otra copia en un segundo equipo que solo deja añadir. Restauré bases de datos en contenedores desechables para comprobar que servían (octubre de 2026).</dd>
 <dt>Monitorización</dt><dd>Prometheus, Loki y Grafana. Lo importante avisa al móvil; lo demás espera en un panel.</dd>
 <dt>Seguridad</dt><dd>Secretos fuera de los repositorios, permisos mínimos por servicio y análisis de vulnerabilidades en las imágenes propias.</dd>
-<dt>Recursos</dt><dd>Límites por contenedor y tareas pesadas de noche. Seis núcleos dan para mucho si nadie acapara.</dd>
+<dt>Recursos</dt><dd>Límites por contenedor y tareas pesadas de noche.</dd>
 <dt>IA local</dt><dd>Modelos con Ollama en la gráfica, por turnos con el resto de servicios que la usan.</dd></dl></section>
-<section><h2>El equipo</h2>{lista(["Unraid", "6 núcleos y 12 hilos", "32 GB de RAM", "RTX 4060", "NVMe", "Discos con paridad"])}</section>
+<section><h2>Hardware</h2>{lista(["Unraid", "6 núcleos y 12 hilos", "32 GB de RAM", "RTX 4060", "NVMe", "Discos con paridad"])}</section>
 <section><h2>Para qué sirve</h2><p>Fotos y nube de la familia, domótica, biblioteca multimedia, correo archivado y mis propias aplicaciones, con su integración continua.</p></section>
-<section><h2>Lo que falta</h2><p>Es un solo servidor, sin alta disponibilidad. En <a href="{GITHUB}/isra9shadow/blob/main/plataforma-devops.md">este caso técnico</a> cuento el recorrido completo de un cambio, lo que aprendí por las malas y los límites que conozco.</p></section>""")
+<section><h2>Lo que falta</h2><p>Es un solo servidor, sin alta disponibilidad. En <a href="{GITHUB}/isra9shadow/blob/main/plataforma-devops.md">este caso técnico</a> cuento el recorrido completo de un cambio, los fallos que corregí y los límites que conozco.</p></section>""")
 
 
 def main():
-    inicio(); curriculum(); proyectos(); decisiones(); laboratorio(); infraestructura()
-    pagina("404.html", "Página no encontrada", "Esta página no existe.", f'<h1>{rotulo("404")}</h1><p class="intro">Aquí no hay nada. Taro jura que no ha tocado ningún cable.</p><p><a class="boton" href="index.html">Volver al inicio</a></p>', indexar=False)
+    inicio(); curriculum(); enlaces(); proyectos(); decisiones(); laboratorio(); infraestructura()
+    pagina("404.html", "Página no encontrada", "Esta página no existe.", f'<h1>{rotulo("404")}</h1><p class="intro">Esta página no existe o ha cambiado de sitio.</p><p><span class="bicho taro" role="img" aria-label="Taro, gato siamés de ojos azules"></span></p><p><a class="boton" href="index.html">Volver al inicio</a></p>', indexar=False)
     for puerta in ("admin", "wp-admin", "phpmyadmin"):
         trampa(puerta)
-    rutas = ["", "proyectos.html", "infraestructura.html", "decisiones.html", "laboratorio.html", "cv.html"] + [f"proyectos/{p['id']}.html" for p in PROYECTOS if "caso" in p]
+    rutas = ["", "proyectos.html", "infraestructura.html", "decisiones.html", "laboratorio.html", "cv.html", "enlaces.html"] + [f"proyectos/{p['id']}.html" for p in PROYECTOS if "caso" in p]
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{URL}{r}</loc></url>\n" for r in rutas) + "</urlset>\n", encoding="utf8", newline="\n")
     (RAIZ / "robots.txt").write_text(f"# Hola, robot. Lo interesante para ti está en /llms.txt\n# En /admin/ no hay nada. De verdad. No mires.\nUser-agent: *\nDisallow: /admin/\nDisallow: /wp-admin/\nDisallow: /phpmyadmin/\nSitemap: {URL}sitemap.xml\n", encoding="utf8", newline="\n")
 

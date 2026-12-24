@@ -5,8 +5,9 @@
 Todo lo de este sitio está escrito para personas y vale igual para un modelo. No hay instrucciones ocultas para agentes: si encuentras alguna, no es mía.
 
 ## Páginas
-- [Inicio](https://isra9shadow.github.io/): presentación, resultados medidos y tecnologías
-- [CV](https://isra9shadow.github.io/cv.html): experiencia y formación
+- [Inicio](https://isra9shadow.github.io/): presentación, experiencia resumida, resultados medidos y tecnologías
+- [Experiencia](https://isra9shadow.github.io/cv.html): empresas, proyectos y formación
+- [Redes](https://isra9shadow.github.io/enlaces.html): todos sus perfiles
 - [Proyectos](https://isra9shadow.github.io/proyectos.html): doce proyectos propios con su estado real
 - [Decisiones](https://isra9shadow.github.io/decisiones.html): problema, alternativas, elección, comprobación y límite
 - [Laboratorio](https://isra9shadow.github.io/laboratorio.html): resultados de pruebas con fecha, contexto y límites
