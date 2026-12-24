@@ -43,7 +43,7 @@ h3{font-size:20px;line-height:1.4}
 h4{font-size:17px;line-height:1.4}
 p,dd{max-width:66ch}
 ol+.acciones{margin-top:28px}
-section>p+p,section>ol+p,section>ul+p{margin-top:16px}
+section>p+p,section>ol+p,section>ul+p,section>p+.puntos{margin-top:16px}
 .intro{margin-bottom:24px;font-size:18px}
 .nota{padding-left:16px;border-left:4px solid var(--acento);color:var(--suave)}
 

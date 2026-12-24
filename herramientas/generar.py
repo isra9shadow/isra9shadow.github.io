@@ -125,7 +125,7 @@ TECNOLOGIAS = [
     ("Datos", ["MySQL", "MariaDB", "Modelado", "Índices y consultas", "Migraciones"]),
     ("Calidad", ["PHPUnit", "JUnit 5", "Vitest", "PHPStan", "Deptrac", "JaCoCo", "k6"]),
     ("Despliegue", ["Docker", "Linux", "Bitbucket Pipelines", "AWS", "Google Cloud"]),
-    ("En proyectos propios", ["PostgreSQL", "Redis", "Jenkins", "SonarQube", "Traefik", "Prometheus", "Go", "Python", "MCP"])]
+    ("En proyectos propios", ["PostgreSQL", "Redis", "Jenkins", "SonarQube", "Trivy", "Dependency-Track", "Traefik", "Prometheus", "Go", "Python", "MCP"])]
 
 
 def tecnologias():
@@ -185,7 +185,7 @@ def inicio():
 
 <section><h2>Forma de trabajar</h2>
 <p>Antes de empezar repaso con el cliente los casos del día a día. Prefiero entregar pronto algo que funcione y mejorarlo cuando ya se está usando. Si veo una mejora, la propongo.</p>
-<p>Escribo pruebas, paso análisis estático y anoto las decisiones que cuesta deshacer. <a href="decisiones.html">Aquí hay {len(DECISIONES)}</a>, con lo que descarté en cada una.</p>
+<p>Escribo pruebas, paso análisis estático y busco vulnerabilidades en las dependencias también cuando no hay cambios. <a href="infraestructura.html">Así lo hago en mis proyectos</a>. Anoto las decisiones que cuesta deshacer. <a href="decisiones.html">Aquí hay {len(DECISIONES)}</a>, con lo que descarté en cada una.</p>
 <p>Uso Claude Code a diario. La solución la decido yo, y reviso lo que escribe antes de integrarlo. En equipo, si un compañero se atasca, lo miramos juntos.</p></section>"""
     cabecera = f'<header class="portada"><div class="cielo" role="img" aria-label="Lago japonés al anochecer en pixel art, con un torii, una pagoda, un cerezo y un monte nevado"></div><div class="titulo"><h1>{rotulo("Israel Molina")}</h1><p>Desarrollador full stack con foco en backend</p></div></header>\n'
     persona = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Israel Molina Pulpón", "alternateName": "isra9shadow", "jobTitle": "Desarrollador full stack",
@@ -256,10 +256,13 @@ def infraestructura():
 <section><h2>Arquitectura por capas</h2>{capas([("Entrada", "Un túnel cifrado. Lo privado pide identificarse antes de llegar a la aplicación."), ("Proxy", "Traefik reparte cada nombre a su aplicación."), ("Aplicaciones", "Un proyecto, un Docker Compose. Cada uno con su red y sus límites de memoria."), ("Datos", "MySQL, PostgreSQL y Redis compartidos, con una base de datos y un usuario por proyecto."), ("Almacenamiento", "Discos con paridad para lo grande y NVMe para lo rápido.")])}</section>
 <section><h2>Del commit a producción</h2>{capas([("Subo el cambio", "Jenkins lo recoge."), ("Pruebas", "Con cobertura y resultados. Si no llegan, falla."), ("Análisis", "SonarQube, dependencias, secretos y configuración."), ("Despliegue", "Solo si todo lo anterior pasa."), ("Comprobación", "La aplicación tiene que responder antes de darla por buena.")])}
 <p>Si falta un informe, no se despliega. <a href="decisiones.html#control-sin-datos">Aquí explico por qué</a>.</p></section>
+<section><h2>Vulnerabilidades y actualizaciones</h2>
+<p>Una aplicación que ayer era segura puede no serlo hoy sin que nadie toque su código. Por eso no espero al siguiente cambio para revisarla.</p>
+<ul class="puntos"><li>En cada despliegue, Trivy analiza la imagen y sus dependencias. En la mayoría de mis aplicaciones, una vulnerabilidad alta o crítica que ya tiene arreglo impide publicar.</li><li>Cada noche se analizan otra vez las aplicaciones que ya están publicadas, y los avisos me llegan sin tener que ir a buscarlos.</li><li>Dependency-Track guarda qué componentes lleva cada aplicación. Cuando sale un fallo nuevo, sé a cuáles afecta.</li><li>Para aplazar un arreglo hay que escribir el motivo y una fecha de caducidad. Al vencer, vuelve a avisar.</li><li>CrowdSec bloquea las direcciones que se comportan como un ataque.</li></ul></section>
 <section><h2>Mantenimiento</h2>
 <dl class="cuidados"><dt>Copias</dt><dd>Cifradas y con restic, varias veces al día, con otra copia en un segundo equipo que solo deja añadir. Restauré bases de datos en contenedores desechables para comprobar que servían (octubre de 2026).</dd>
 <dt>Monitorización</dt><dd>Prometheus, Loki y Grafana. Los fallos importantes me llegan al móvil.</dd>
-<dt>Seguridad</dt><dd>Secretos fuera de los repositorios, permisos mínimos por servicio y análisis de vulnerabilidades en las imágenes propias.</dd>
+<dt>Accesos</dt><dd>Secretos fuera de los repositorios y permisos mínimos por servicio.</dd>
 <dt>Recursos</dt><dd>Límites por contenedor y tareas pesadas de noche.</dd>
 <dt>IA local</dt><dd>Modelos con Ollama en la gráfica, por turnos con el resto de servicios que la usan.</dd></dl></section>
 <section><h2>Hardware</h2>{lista(["Unraid", "6 núcleos y 12 hilos", "32 GB de RAM", "RTX 4060", "NVMe", "Discos con paridad"])}</section>
