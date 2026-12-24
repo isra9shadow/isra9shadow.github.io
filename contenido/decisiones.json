@@ -32,7 +32,7 @@
  {"id":"control-sin-datos","titulo":"Un control sin datos también suspende","fecha":"2026-12","proyecto":"devops",
   "problema":"Si faltaba el informe de cobertura, esa condición no se evaluaba y el control de calidad salía aprobado.",
   "alternativas":[["Confiar en que cada proyecto genere su informe","Ya había fallado por un simple permiso de lectura."]],
-  "decision":"El análisis exige cobertura y resultados de pruebas. Si no llegan, falla. En código nuevo pido un 90 % de cobertura y ninguna incidencia.",
+  "decision":"El análisis exige cobertura y resultados de pruebas. Si no llegan, falla. En código nuevo pido ninguna incidencia y un 90 % de cobertura; hasta diciembre era un 80 %.",
   "validacion":"El caso ocurrió de verdad: un informe ilegible dio un aprobado falso.",
   "limite":"La cobertura dice qué líneas se ejecutan, no si la prueba es buena."},
  {"id":"quitar-herramienta","titulo":"Retirar una herramienta que casi no se usaba","fecha":"2026-10","proyecto":"entorno-ia",

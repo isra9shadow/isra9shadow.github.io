@@ -13,7 +13,7 @@ CV = json.loads((RAIZ / "contenido/cv.json").read_text(encoding="utf8"))
 LABORATORIO = json.loads((RAIZ / "contenido/laboratorio.json").read_text(encoding="utf8"))
 POR_ID = {p["id"]: p for p in PROYECTOS}
 FUENTE = ImageFont.load_default_imagefont()
-REDES = [("LinkedIn", LINKEDIN, "Perfil profesional"), ("GitHub", GITHUB, "Código público"), ("Instagram", "https://www.instagram.com/isra9shadow/", "Personal"), ("X", "https://x.com/isra9shadow", "Personal"), ("Facebook", "https://www.facebook.com/israel.pulpon", "Personal")]
+REDES = [("LinkedIn", LINKEDIN, "Perfil profesional"), ("GitHub", GITHUB, "Perfil técnico"), ("Instagram", "https://www.instagram.com/isra9shadow/", "Personal"), ("X", "https://x.com/isra9shadow", "Personal"), ("Facebook", "https://www.facebook.com/israel.pulpon", "Personal")]
 MENU = [("cv.html", "Experiencia"), ("proyectos.html", "Proyectos"), ("infraestructura.html", "Infraestructura"), ("decisiones.html", "Decisiones")]
 SALUDO = r"""<!--
    /\_/\    Hola, tú que miras el código fuente. Me caes bien.
@@ -85,7 +85,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, cabecera="", datos=None, indexar=T
 {cabecera}<main id="contenido">
 {cuerpo}
 </main>
-<footer><div class="pie"><div><p class="firma">Israel Molina Pulpón</p><p>Desarrollador full stack con foco en backend</p></div>
+<footer><div class="pie"><div><p class="firma">Israel Molina Pulpón</p><p>Desarrollador full stack con foco en backend. Castilla-La Mancha, España.</p></div>
 <nav aria-label="Páginas"><p class="rotulo-pie">Páginas</p><ul>{pie}</ul></nav>
 <nav aria-label="Contacto"><p class="rotulo-pie">Contacto</p><ul><li><a href="{LINKEDIN}">LinkedIn</a></li><li><a href="{GITHUB}">GitHub</a></li><li><a href="{raiz}israel-molina-cv.pdf">CV en PDF</a></li><li><a href="{raiz}enlaces.html">Todas mis redes</a></li></ul></nav></div>
 <p class="visitas">Visitas medidas con Cloudflare Web Analytics, sin cookies.</p></footer>
@@ -113,6 +113,7 @@ def puesto(x, entero=True):
     detalle = lista(x["logros"], "puntos") if not entero and x.get("logros") else ""
     if entero:
         detalle = lista(x["puntos"], "puntos") if x.get("puntos") else ""
+        detalle += '<p class="nota-proyectos">Los proyectos principales:</p>' if "proyectos" in x else ""
         detalle += "".join(f'<div class="encargo"><h4>{e(y["titulo"])}</h4><p class="pila">{e(", ".join(y["stack"]))}</p>{lista(y["puntos"], "puntos")}</div>' for y in x.get("proyectos", []))
     pila = f'<p class="pila"><span class="solo-voz">Tecnologías: </span>{e(", ".join(x["stack"]))}</p>' if x["stack"] and not (entero and "proyectos" in x) else ""
     return f'<article class="puesto"><p class="cuando"><b>{e(x["empresa"])}</b><br>{e(x["fechas"])}{lugar}</p><div><h3>{e(x["puesto"])}</h3><p>{e(x["resumen"])}</p>{detalle}{pila}</div></article>'
@@ -172,6 +173,7 @@ def inicio():
 <p class="mas"><a class="ir" href="cv.html">Ver la experiencia completa, proyecto a proyecto</a></p></section>
 
 <section><h2>Resultados medidos</h2>
+<p class="intro">Medidos en proyectos de trabajo. En <a href="cv.html">la experiencia</a> está qué hice para llegar a cada uno.</p>
 <ul class="marcador">{marcador}</ul></section>
 
 <section><h2>Tecnologías</h2>

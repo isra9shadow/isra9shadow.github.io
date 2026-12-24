@@ -133,6 +133,9 @@
    "lugar": "Madrid, híbrido",
    "destacado": true,
    "resumen": "Rehíce aplicaciones heredadas en Symfony y Laravel, y configuré sus entornos en AWS (EC2, RDS, S3) y Docker.",
+   "logros": [
+    "Correcciones para la certificación ENS de nivel Alto, junto a una empresa externa."
+   ],
    "stack": [
     "Symfony",
     "Laravel",
@@ -150,6 +153,9 @@
    "lugar": "Alcorcón (Madrid)",
    "destacado": true,
    "resumen": "Migración por fases a Symfony de la aplicación de un cliente, en un equipo de tres desarrolladores.",
+   "logros": [
+    "Recogía las mejoras con el cliente, proponía cómo hacerlas y repartía las tareas. Ese cliente me contrató después."
+   ],
    "stack": [
     "PHP",
     "Symfony"

@@ -17,12 +17,12 @@ if (filtros) {
 console.log(`%c
   /\\_/\\
  ( o.o )   ¿Buscando errores? Taro también.
-  > ^ <    Prueba: mei()  taro()  pizza()  contratar()`, 'color:#ff8fb8;font-family:monospace;font-weight:bold');
+  > ^ <    Prueba: mei()  taro()  pizza()  contacto()`, 'color:#ff8fb8;font-family:monospace;font-weight:bold');
 Object.assign(window, {
   mei: () => 'Mei ha revisado tu código. Se ha sentado encima. Aprobado con pelos.',
   taro: () => 'Taro ha desconectado un cable. Dice que ya estaba así.',
   pizza: () => 'La pizza gana. Siempre.',
-  contratar: () => 'sudo contratar israel  ->  https://www.linkedin.com/in/israelmp92/',
+  contacto: () => 'https://www.linkedin.com/in/israelmp92/',
 });
 
 // Arriba, arriba, abajo, abajo...

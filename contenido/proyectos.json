@@ -36,7 +36,7 @@
  {"id":"devops","titulo":"Plataforma DevOps propia","estado":"En uso","areas":["DevOps"],"enlace":"infraestructura.html","enlace_texto":"Ver la infraestructura",
   "resumen":"Prueba, analiza, despliega y guarda copias de mis aplicaciones. Si un control de calidad falla, no se despliega. La salida de emergencia existe, pero deja el motivo por escrito.",
   "stack":["Docker Compose","Jenkins","SonarQube","Traefik","restic"]},
- {"id":"inmobiliaria","titulo":"Plataforma inmobiliaria","estado":"En uso","areas":["Full stack"],"resumen":"Web pública, panel por roles, portal de cliente y firma electrónica.","stack":["Symfony 7","MySQL 8","Redis","Twig"]},
+ {"id":"inmobiliaria","titulo":"Plataforma inmobiliaria","estado":"En uso","areas":["Full stack"],"resumen":"La usa una inmobiliaria: web pública, panel por roles, portal de cliente y firma electrónica.","stack":["Symfony 7","MySQL 8","Redis","Twig"]},
  {"id":"eventos","titulo":"Gestión de eventos musicales","estado":"En uso","areas":["Full stack"],"resumen":"Asigna músicos a eventos sin solapes. También lleva transporte y pagos.","stack":["Laravel 13","Livewire","MySQL 8"]},
  {"id":"tienda-3d","titulo":"Taller de impresión 3D","estado":"En desarrollo","areas":["Full stack"],"resumen":"Costes, inventario, pedidos y producción.","stack":["Laravel","Pest","Playwright"]},
  {"id":"servicios-go","titulo":"Servicios comunes en Go","estado":"En desarrollo","areas":["Backend","Arquitectura"],"resumen":"Acceso, ficheros, avisos y auditoría para mis aplicaciones. Se programan una vez y los usan todas.","stack":["Go","OIDC","MySQL","OpenAPI"]},
