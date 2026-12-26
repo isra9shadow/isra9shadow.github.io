@@ -1,6 +1,6 @@
 // Para quien abre la consola
-console.log(`%c
-  /\\_/\\
+console.log(String.raw`%c
+  /\_/\
  ( o.o )   ¿Buscando errores? Taro también.
   > ^ <    Prueba: mei()  taro()  pizza()  sudo()  peso()  contacto()`, 'color:#ff8fb8;font-family:monospace;font-weight:bold');
 Object.assign(window, {
@@ -10,7 +10,10 @@ Object.assign(window, {
   sudo: () => 'Mei no está en el fichero sudoers. Se ha informado del incidente a Taro.',
   peso: () => {
     const { transferSize: b } = performance.getEntriesByType('navigation')[0];
-    return b ? `Esta página ha viajado en ${(b / 1024).toFixed(1)} KB, con estilos, dibujos y script dentro. Mei pesa bastante más.` : 'Esta página ha salido de la caché. Mei también se mueve lo justo.';
+    if (!b) {
+      return 'Esta página ha salido de la caché. Mei también se mueve lo justo.';
+    }
+    return `Esta página ha viajado en ${(b / 1024).toFixed(1)} KB, con estilos, dibujos y script dentro. Mei pesa bastante más.`;
   },
   contacto: () => 'https://www.linkedin.com/in/israelmp92/',
 });
@@ -22,17 +25,28 @@ if (/(<|%3c)script|union.{1,3}select|\.\.(\/|%2f)|('|%27)(\s|\+|%20)*or\b/i.test
 
 // Arriba, arriba, abajo, abajo...
 const truco = 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a';
+const PASOS = truco.split(' ').length;
+const PETALOS = 60;
+const ANCHO_VW = 98;
+const DERIVA_PX = 80;
+const CAIDA_MS = 4000;
+const RETRASO_MS = 1500;
 let teclas = [];
 addEventListener('keydown', ({ key }) => {
-  teclas = [...teclas, key.length === 1 ? key.toLowerCase() : key].slice(-10);
-  if (teclas.join(' ') !== truco) return;
+  // Con Mayús puesta llegan «B» y «A»; las flechas se quedan como están.
+  teclas = [...teclas, key.replace(/^.$/, letra => letra.toLowerCase())].slice(-PASOS);
+  if (teclas.join(' ') !== truco) {
+    return;
+  }
   console.log('30 vidas extra. Úsalas en producción con cuidado.');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  for (let i = 0; i < 60; i++) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+  for (let i = 0; i < PETALOS; i++) {
     const p = document.createElement('span');
     p.className = 'petalo';
-    p.style.left = `${Math.random() * 98}vw`;
+    p.style.left = `${Math.random() * ANCHO_VW}vw`;
     document.body.append(p);
-    p.animate({ transform: ['none', `translate(${Math.random() * 160 - 80}px, 110vh) rotate(360deg)`] }, { duration: 4000 + Math.random() * 4000, delay: Math.random() * 1500, easing: 'steps(40)' }).onfinish = () => p.remove();
+    p.animate({ transform: ['none', `translate(${(Math.random() * 2 - 1) * DERIVA_PX}px, 110vh) rotate(360deg)`] }, { duration: (1 + Math.random()) * CAIDA_MS, delay: Math.random() * RETRASO_MS, easing: 'steps(40)' }).onfinish = () => p.remove();
   }
 });

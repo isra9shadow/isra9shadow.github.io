@@ -34,7 +34,8 @@ def avatar(d, f):
     filas(d, ropa_l, {35: [(7, 11)], 36: [(5, 9)], 37: [(4, 6)]})
     filas(d, ropa_o, {36: [(30, 34)], 37: [(29, 35)], 38: [(28, 36)], 39: [(28, 36)]})
     filas(d, piel_o, {33: [(15, 24)], 34: [(16, 23)], 35: [(17, 22)]})
-    d.line((16, 36, 16, 39), fill=ropa_l); d.line((23, 36, 23, 39), fill=ropa_l)
+    d.line((16, 36, 16, 39), fill=ropa_l)
+    d.line((23, 36, 23, 39), fill=ropa_l)
     # cabeza: contorno, piel y orejas
     filas(d, K, {**{y: [(9, 30)] for y in range(9, 27)}, 27: [(10, 29)], 28: [(10, 29)], 29: [(11, 28)], 30: [(12, 27)], 31: [(13, 26)], 32: [(15, 24)]})
     filas(d, K, {y: [(7, 32)] for y in range(16, 22)})
@@ -58,18 +59,24 @@ def avatar(d, f):
                      27: [(11, 28)], 28: [(11, 28)], 29: [(12, 27)], 30: [(13, 26)], 31: [(15, 24)]})
     filas(d, barba_l, {24: [(12, 14), (17, 18), (21, 22)], 25: [(12, 13)], 27: [(13, 16)], 28: [(14, 17), (20, 21)], 29: [(15, 18)]})
     filas(d, barba_o, {24: [(27, 29)], 25: [(27, 29)], 26: [(26, 29)], 27: [(25, 28)], 28: [(25, 28)], 29: [(23, 27)], 30: [(20, 26)], 31: [(17, 24)]})
-    filas(d, "#8a3b34", {26: [(17, 22)]}); filas(d, "#e59a86", {27: [(18, 21)]})
+    filas(d, "#8a3b34", {26: [(17, 22)]})
+    filas(d, "#e59a86", {27: [(18, 21)]})
     # nariz
-    filas(d, piel_l, {y: [(19, 19)] for y in range(16, 21)}); filas(d, piel_o, {19: [(21, 21)], 20: [(21, 21)], 21: [(18, 21)]})
+    filas(d, piel_l, {y: [(19, 19)] for y in range(16, 21)})
+    filas(d, piel_o, {19: [(21, 21)], 20: [(21, 21)], 21: [(18, 21)]})
     # gafas y ojos (el segundo fotograma parpadea)
     for x in (11, 21):
-        d.rectangle((x, 15, x + 7, 20), outline=K); d.line((x, 15, x + 7, 15), fill=K)
+        d.rectangle((x, 15, x + 7, 20), outline=K)
+        d.line((x, 15, x + 7, 15), fill=K)
         d.rectangle((x + 1, 16, x + 6, 19), fill=piel_l)
         if f:
             d.line((x + 2, 18, x + 5, 18), fill=pelo_o)
         else:
-            d.rectangle((x + 2, 17, x + 5, 18), fill="#ffffff"); d.rectangle((x + 3, 17, x + 4, 18), fill="#3b5a6b")
-    d.line((19, 16, 20, 16), fill=K); d.line((8, 16, 10, 16), fill=K); d.line((29, 16, 31, 16), fill=K)
+            d.rectangle((x + 2, 17, x + 5, 18), fill="#ffffff")
+            d.rectangle((x + 3, 17, x + 4, 18), fill="#3b5a6b")
+    d.line((19, 16, 20, 16), fill=K)
+    d.line((8, 16, 10, 16), fill=K)
+    d.line((29, 16, 31, 16), fill=K)
 
 
 def gato(c):
@@ -83,7 +90,9 @@ def gato(c):
         filas(d, base, {**{y: [(9, 22)] for y in range(18, 22)}, **{y: [(8, 23)] for y in range(22, 29)}})
         filas(d, sombra, {y: [(21, 23)] for y in range(22, 29)})
         filas(d, luz, {20: [(13, 18)], 21: [(12, 19)], 22: [(12, 19)], 23: [(13, 18)], 24: [(14, 17)]})
-        filas(d, mascara, {29: [(7, 13), (18, 24)], 30: [(7, 13), (18, 24)]}); filas(d, base, {29: [(14, 17)]}); filas(d, K, {30: [(14, 17)]})
+        filas(d, mascara, {29: [(7, 13), (18, 24)], 30: [(7, 13), (18, 24)]})
+        filas(d, base, {29: [(14, 17)]})
+        filas(d, K, {30: [(14, 17)]})
         for x in (10, 21):
             d.point((x, 30), fill=K)
         # orejas
@@ -105,11 +114,16 @@ def gato(c):
             if f:
                 d.line((x, 12, x + 4, 12), fill=K)
                 continue
-            d.rectangle((x, 9, x + 4, 13), fill=K); d.rectangle((x, 10, x + 4, 12), fill=iris); d.line((x + 1, 9, x + 3, 9), fill=iris); d.line((x + 1, 13, x + 3, 13), fill=iris)
-            d.rectangle((x + 2, 9, x + 2, 13), fill=K); d.point((x + 1, 10), fill="#ffffff")
+            d.rectangle((x, 9, x + 4, 13), fill=K)
+            d.rectangle((x, 10, x + 4, 12), fill=iris)
+            d.line((x + 1, 9, x + 3, 9), fill=iris)
+            d.line((x + 1, 13, x + 3, 13), fill=iris)
+            d.rectangle((x + 2, 9, x + 2, 13), fill=K)
+            d.point((x + 1, 10), fill="#ffffff")
         # morro
         filas(d, luz, {14: [(13, 18)], 15: [(12, 19)], 16: [(13, 18)]})
-        filas(d, "#f08fa6", {14: [(15, 16)]}); filas(d, K, {15: [(15, 16)], 16: [(14, 14), (17, 17)]})
+        filas(d, "#f08fa6", {14: [(15, 16)]})
+        filas(d, K, {15: [(15, 16)], 16: [(14, 14), (17, 17)]})
     return dibujar
 
 
